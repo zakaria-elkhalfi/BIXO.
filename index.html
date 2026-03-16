@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bixo Digital</title>
+    <link rel="icon" type="image/png" href="logo/logo.png">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Icons (Font Awesome) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4f46e5;
+            --primary-light: #818cf8;
+            --primary-dark: #3730a3;
+            --secondary: #06b6d4;
+            --accent: #f97316;
+            --dark: #0b0a1a;
+            --text-dark: #171717;
+            --text-muted: #5b5b6b;
+            --text-light: #a1a1b0;
+            --bg-light: #f9f9ff;
+            --bg-card: #ffffff;
+            --border: #e2e2f0;
+            --success: #10b981;
+            --gradient-1: linear-gradient(135deg, #4f46e5, #3b82f6);
+            --gradient-2: linear-gradient(135deg, #f97316, #f43f5e);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
+            --shadow-md: 0 8px 24px rgba(79, 70, 229, 0.1);
+            --shadow-lg: 0 20px 48px -8px rgba(79, 70, 229, 0.2);
+            --radius-sm: 8px;
+            --radius-md: 16px;
+            --radius-lg: 32px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        /* Utility */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 640px;
+            margin: 0 auto 60px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            padding: 6px 14px;
+            border-radius: 100px;
+            margin-bottom: 16px;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -1px;
+            color: var(--text-dark);
+        }
+
+        .section-title .gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            line-height: 1.7;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 24px;
+            transition: all 0.3s;
+        }
+
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        .logo-img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 2px 8px rgba(0,0,0,.12);
+            flex-shrink: 0;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid var(--border);
+            color: var(--text-dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(79, 70, 229, 0.4);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(180deg, #fff 0%, var(--bg-light) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(79, 70, 229, 0.08) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            z-index: 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+        }
+
+        .hero-tag i {
+            font-size: 0.9rem;
+        }
+
+        .hero-title {
+            font-size: clamp(2.8rem, 7vw, 4.2rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            color: var(--text-dark);
+        }
+
+        .hero-title .gradient {
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 20px;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 48px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .visual-card {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .visual-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px;
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+        }
+
+        .visual-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.4rem;
+        }
+
+        .visual-content h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .visual-content p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 992px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card-image-container {
+            position: relative;
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .service-card:hover .card-image {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.6) 100%);
+            z-index: 1;
+        }
+
+        .service-icon {
+            position: absolute;
+            bottom: -25px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.3);
+            border: 3px solid white;
+        }
+
+        .service-icon i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .card-content {
+            padding: 40px 24px 24px 24px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .service-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.3;
+        }
+
+        .service-description {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 24px;
+            flex: 1;
+        }
+
+        .service-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: auto;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .service-price {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            line-height: 1;
+        }
+
+        .service-btn {
+            padding: 10px 22px;
+            border-radius: 60px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+        }
+
+        .service-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        .service-btn i {
+            font-size: 0.8rem;
+            transition: transform 0.2s;
+        }
+
+        .service-btn:hover i {
+            transform: translateX(4px);
+        }
+
+        .service-btn.loading {
+            opacity: 0.7;
+            cursor: wait;
+        }
+
+        .service-btn.loading i {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Animation d'entrée des cartes */
+        .service-card {
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+
+        .service-card:nth-child(1) { animation-delay: 0.1s; }
+        .service-card:nth-child(2) { animation-delay: 0.2s; }
+        .service-card:nth-child(3) { animation-delay: 0.3s; }
+        .service-card:nth-child(4) { animation-delay: 0.4s; }
+        .service-card:nth-child(5) { animation-delay: 0.5s; }
+        .service-card:nth-child(6) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Toast notification */
+        .toast-notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            left: auto;
+            transform: translateY(12px);
+            opacity: 0;
+            background: #fff;
+            border-left: 3px solid #10b981;
+            border-radius: 10px;
+            padding: 10px 14px;
+            box-shadow: 0 4px 16px rgba(0,0,0,.09);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 10000;
+            transition: all .3s cubic-bezier(.16,1,.3,1);
+            max-width: 260px;
+            pointer-events: none;
+        }
+
+        .toast-notification.show {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .toast-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #10b981;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .65rem;
+            flex-shrink: 0;
+        }
+
+        .toast-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: .78rem;
+            color: var(--text-dark);
+            margin-bottom: 1px;
+        }
+
+        .toast-message {
+            font-size: .72rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            cursor: pointer;
+            font-size: .8rem;
+            padding: 2px;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .toast-close:hover {
+            color: var(--danger);
+        }
+
+        /* Processus */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .step-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px 28px;
+            border: 1.5px solid var(--border);
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+        }
+
+        .step-number {
+            width: 56px;
+            height: 56px;
+            border-radius: 60px;
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            border: 1.5px dashed var(--primary-light);
+        }
+
+        .step-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        /* Order Section */
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .order-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            border: 1.5px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .order-title {
+            font-size: 1.6rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .order-benefits {
+            list-style: none;
+            margin: 32px 0;
+        }
+
+        .order-benefits li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .order-benefits li i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            background: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* Testimonials */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 48px;
+        }
+
+        .testimonial-card {
+            background: white;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            transition: all 0.3s;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-light);
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 16px;
+        }
+
+        .testimonial-text {
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .author-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 60px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .author-info h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            margin-bottom: 16px;
+            display: inline-flex;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .social-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(255,255,255,.06);
+            border: 1px solid rgba(255,255,255,.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #a0a0b8;
+            transition: all .2s;
+            text-decoration: none;
+        }
+        .social-icon svg {
+            width: 16px;
+            height: 16px;
+        }
+        .social-icon:hover { background: var(--primary); border-color: var(--primary); color: white; transform: translateY(-2px); }
+
+        .footer-about {
+            color: #a0a0b0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .footer-links h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #a0a0b0;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-light);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #6b6b80;
+            font-size: 0.8rem;
+        }
+
+        /* WhatsApp Float */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            text-decoration: none;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s;
+            z-index: 999;
+        }
+
+        .wa-float:hover {
+            transform: scale(1.1) translateY(-5px);
+            box-shadow: 0 12px 32px rgba(37, 211, 102, 0.5);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(11, 10, 26, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            max-width: 460px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-light);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            font-size: 1rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .google-btn {
+            width: 100%; padding: 11px; border-radius: 10px;
+            border: 1.5px solid #e5e7eb; background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            gap: 10px; font-family: 'Inter', sans-serif; font-weight: 600;
+            font-size: .88rem; color: #374151; cursor: pointer;
+            transition: all .2s; margin-bottom: 16px;
+        }
+        .google-btn:hover { background: #f9fafb; border-color: #d1d5db; box-shadow: 0 2px 8px rgba(0,0,0,.06); }
+        .google-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+        .or-divider {
+            display: flex; align-items: center; gap: 10px;
+            margin-bottom: 16px; color: #9ca3af; font-size: .8rem;
+        }
+        .or-divider::before, .or-divider::after {
+            content: ''; flex: 1; height: 1px; background: #e5e7eb;
+        }
+
+        .modal-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 16px;
+        }
+
+        .modal-tab {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            transition: all 0.2s;
+        }
+
+        .modal-tab.active {
+            background: rgba(79, 70, 229, 0.1);
+            color: var(--primary);
+        }
+
+        .modal-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .modal-sub {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            font-size: 0.85rem;
+        }
+
+        .mfg {
+            margin-bottom: 16px;
+        }
+
+        .mfg label {
+            display: block;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .mfg input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .mfg input:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+
+        .modal-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .modal-err {
+            color: #ef4444;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        .modal-ok {
+            color: var(--success);
+            font-size: 0.8rem;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-btns {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .steps-grid,
+            .testimonials-grid,
+            .order-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="navbar">
+    <div class="container">
+        <a href="#" class="logo">
+            <img src="bixo-logo.jpg" alt="Bixo" class="logo-img">
+            <span class="logo-text">Bixo Digital</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#process">Processus</a></li>
+            <li><a href="#testimonials">Avis</a></li>
+            <li><a href="#order">Commander</a></li>
+        </ul>
+        <div class="nav-buttons">
+            <button class="btn btn-outline" id="navLoginBtn"><i class="fa-regular fa-user"></i> Se connecter</button>
+            <button class="btn btn-primary" id="navSignupBtn">S'inscrire <i class="fa-regular fa-arrow-right"></i></button>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div class="hero-content">
+                <span class="hero-tag"><i class="fa-regular fa-bolt"></i> Le futur du digital, maintenant.</span>
+                <h1 class="hero-title">
+                    Votre <span class="gradient">image</span>, <br>notre métier.
+                </h1>
+                <p class="hero-desc">
+                    Création de sites web, design graphique, gestion de campagnes, automation industrielle — tout pour faire passer votre marque au niveau supérieur.
+                </p>
+                <div class="hero-btns">
+                    <a href="#order" class="btn btn-primary">Démarrer un projet <i class="fa-regular fa-arrow-right"></i></a>
+                    <a href="#services" class="btn btn-outline">Explorer les services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">120+</span>
+                        <span class="stat-label">Clients satisfaits</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">48h</span>
+                        <span class="stat-label">Délai moyen</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">100%</span>
+                        <span class="stat-label">Satisfaction</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="visual-card">
+                    <div class="visual-item">
+                        <div class="visual-icon"><i class="fa-regular fa-window-maximize"></i></div>
+                        <div class="visual-content">
+                            <h4>Site web Pro</h4>
+                            <p>Design responsive, SEO, performances</p>
+                        </div>
+                    </div>
+                    <div class="visual-item">
+                        <div class="visual-icon"><i class="fa-regular fa-chart-line"></i></div>
+                        <div class="visual-content">
+                            <h4>Campagne Meta Ads</h4>
+                            <p>Augmentation des conversions de 150%</p>
+                        </div>
+                    </div>
+                    <div class="visual-item">
+                        <div class="visual-icon"><i class="fa-regular fa-file-lines"></i></div>
+                        <div class="visual-content">
+                            <h4>CV Premium</h4>
+                            <p>ATS, design moderne, lettre de motivation</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Services premium</span>
+            <h2 class="section-title">Des solutions adaptées <br><span class="gradient">à vos ambitions</span></h2>
+            <p class="section-desc">Des services professionnels conçus pour booster votre présence digitale et votre croissance.</p>
+        </div>
+
+        <!-- Grille de services -->
+        <div class="services-grid">
+            <!-- Carte 1 - CV Professionnel -->
+            <div class="service-card" id="service-cv">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80" 
+                         alt="CV Professionnel" 
+                         class="card-image"
+                         loading="lazy">
+                    <div class="image-overlay"></div>
+                    <div class="service-icon">
+                        <i class="fa-regular fa-file-lines"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="service-name">CV Professionnel</h3>
+                    <p class="service-description">
+                        Création d'un CV moderne et optimisé ATS. Design épuré, structure claire et typographie professionnelle pour maximiser vos chances d'entretien.
+                    </p>
+                    <div class="service-footer">
+                        <span class="service-price">30 DH</span>
+                        <button class="service-btn" onclick="quickOrder('CV Professionnel', '30 DH')">
+                            Commander <i class="fa-regular fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte 2 - Social Media Management -->
+            <div class="service-card" id="service-social">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1611926653458-09294b3142bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=870&q=80" 
+                         alt="Social Media Management" 
+                         class="card-image"
+                         loading="lazy">
+                    <div class="image-overlay"></div>
+                    <div class="service-icon">
+                        <i class="fa-regular fa-users"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="service-name">Social Media Management</h3>
+                    <p class="service-description">
+                        Gestion professionnelle de vos réseaux sociaux. Stratégie de contenu, création de posts et analyse des performances pour une croissance durable.
+                    </p>
+                    <div class="service-footer">
+                        <span class="service-price">500 MAD</span>
+                        <button class="service-btn" onclick="quickOrder('Social Media Management', '500 MAD')">
+                            Commander <i class="fa-regular fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte 3 - Meta Ads Management -->
+            <div class="service-card" id="service-ads">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?ixlib=rb-4.0.3&auto=format&fit=crop&w=774&q=80" 
+                         alt="Meta Ads Management" 
+                         class="card-image"
+                         loading="lazy">
+                    <div class="image-overlay"></div>
+                    <div class="service-icon">
+                        <i class="fa-regular fa-chart-line"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="service-name">Meta Ads Management</h3>
+                    <p class="service-description">
+                        Gestion complète de campagnes Facebook & Instagram. Ciblage précis, créas percutantes et optimisation continue pour maximiser votre ROI.
+                    </p>
+                    <div class="service-footer">
+                        <span class="service-price">300$</span>
+                        <button class="service-btn" onclick="quickOrder('Meta Ads Management', '300$')">
+                            Commander <i class="fa-regular fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte 4 - Design Graphique -->
+            <div class="service-card" id="service-design">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1626785774573-4b799315345d?ixlib=rb-4.0.3&auto=format&fit=crop&w=871&q=80" 
+                         alt="Design Graphique" 
+                         class="card-image"
+                         loading="lazy">
+                    <div class="image-overlay"></div>
+                    <div class="service-icon">
+                        <i class="fa-regular fa-paint-brush"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="service-name">Design Graphique</h3>
+                    <p class="service-description">
+                        Identité visuelle complète : logo, charte graphique, visuels réseaux sociaux et supports marketing. Des créations qui marquent les esprits.
+                    </p>
+                    <div class="service-footer">
+                        <span class="service-price">100 MAD</span>
+                        <button class="service-btn" onclick="quickOrder('Design Graphique', '100 MAD')">
+                            Commander <i class="fa-regular fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte 5 - Création de Site Web -->
+            <div class="service-card" id="service-web">
+                <div class="card-image-container">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&auto=format&fit=crop&w=764&q=80" 
+                         alt="Création de Site Web" 
+                         class="card-image"
+                         loading="lazy">
+                    <div class="image-overlay"></div>
+                    <div class="service-icon">
+                        <i class="fa-regular fa-globe"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="service-name">Création de Site Web</h3>
+                    <p class="service-description">
+                        Site web moderne, responsive et optimisé SEO. Design UI/UX soigné et performances rapides pour convertir vos visiteurs en clients.
+                    </p>
+                    <div class="service-footer">
+                        <span class="service-price">150$</span>
+                        <button class="service-btn" onclick="quickOrder('Création de Site Web', '150$')">
+                            Commander <i class="fa-regular fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Carte 6 - Programmation PLC -->
+            <div class="service-card" id="service-plc">
+                <div class="card-image-container">
+                    <img src="plc.jpg" 
+                         alt="Programmation PLC" 
+                         class="card-image"
+                         loading="lazy">
+                    <div class="image-overlay"></div>
+                    <div class="service-icon">
+                        <i class="fa-regular fa-microchip"></i>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="service-name">Programmation PLC</h3>
+                    <p class="service-description">
+                        Automatisation industrielle sur mesure. Programmation, configuration et optimisation de systèmes PLC pour améliorer votre productivité.
+                    </p>
+                    <div class="service-footer">
+                        <span class="service-price">600$</span>
+                        <button class="service-btn" onclick="quickOrder('Programmation PLC', '600$')">
+                            Commander <i class="fa-regular fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Toast Notification -->
+<div class="toast-notification" id="orderToast">
+    <div class="toast-icon">
+        <i class="fa-regular fa-check"></i>
+    </div>
+    <div class="toast-content">
+        <div class="toast-title" id="toastTitle">Commande envoyée !</div>
+        <div class="toast-message" id="toastMessage">Votre commande a été créée avec succès.</div>
+    </div>
+    <button class="toast-close" onclick="hideToast()">
+        <i class="fa-regular fa-xmark"></i>
+    </button>
+</div>
+
+<!-- PROCESSUS -->
+<section id="process" class="section" style="background: white;">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Comment ça marche</span>
+            <h2 class="section-title">Trois étapes simples <br><span class="gradient">pour concrétiser</span></h2>
+        </div>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-number">1</div>
+                <h3>Remplissez le formulaire</h3>
+                <p>Choisissez votre service et décrivez votre besoin en quelques lignes.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">2</div>
+                <h3>On vous contacte</h3>
+                <p>Notre équipe vous répond en moins de 2h pour discuter des détails.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-number">3</div>
+                <h3>Livraison rapide</h3>
+                <p>Recevez votre projet dans les délais convenus, avec révisions incluses.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section id="order" class="section" style="background: linear-gradient(135deg, #0b0a1a 0%, #1a1a2e 100%); color: white;">
+    <div class="container">
+        <div class="order-grid">
+            <div>
+                <span class="section-badge" style="background: rgba(255,255,255,0.1); color: #818cf8;">Prêt à démarrer ?</span>
+                <h2 class="section-title" style="color: white;">Commandez votre <span class="gradient">service</span></h2>
+                <p style="color: #a0a0b0; margin-top: 20px; line-height: 1.7;">Remplissez le formulaire et nous revenons vers vous sous 2h pour confirmer les détails et lancer votre projet.</p>
+                <ul class="order-benefits">
+                    <li><i class="fa-regular fa-check-circle"></i> Révisions illimitées</li>
+                    <li><i class="fa-regular fa-clock"></i> Livraison rapide</li>
+                    <li><i class="fa-regular fa-shield"></i> Support WhatsApp dédié</li>
+                </ul>
+            </div>
+            <div class="order-card">
+                <div style="margin-bottom: 24px;">
+                    <span class="logo" style="font-size: 1.5rem;">Bixo Digital</span>
+                </div>
+                <form id="orderForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Nom complet</label>
+                            <input type="text" id="f-nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Téléphone</label>
+                            <input type="tel" id="f-tel" placeholder="+212 6..." required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="f-email" placeholder="vous@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label>Service souhaité</label>
+                        <select id="f-service" required>
+                            <option value="">— Sélectionnez —</option>
+                            <option value="CV Professionnel — 30 DH">📄 CV Professionnel (30 DH)</option>
+                            <option value="Social Media Management — 500 MAD">📱 Social Media Management (500 MAD)</option>
+                            <option value="Meta Ads Management — 300$">🎯 Meta Ads Management (300$)</option>
+                            <option value="Design Graphique — 100 MAD">🎨 Design Graphique (100 MAD)</option>
+                            <option value="Création de Site Web — 150$">🌐 Création de Site Web (150$)</option>
+                            <option value="Programmation PLC — 600$">⚙️ Programmation PLC (600$)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea id="f-desc" rows="4" placeholder="Décrivez votre projet..." required></textarea>
+                    </div>
+                    <button type="button" class="submit-btn" id="submitBtn">Envoyer ma commande <i class="fa-regular fa-arrow-right"></i></button>
+                    <div class="msg-ok" id="msgOk" style="display: none;">✅ Commande envoyée ! Nous vous contactons très vite.</div>
+                    <div class="msg-err" id="msgErr" style="display: none;">❌ Erreur, veuillez réessayer.</div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Ils nous font confiance</span>
+            <h2 class="section-title">Ce que disent nos <span class="gradient">clients</span></h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Mon CV refait en moins de 24h. Design super pro, j'ai décroché un entretien la semaine suivante !"</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SB</div>
+                    <div class="author-info">
+                        <h4>Sara Benali</h4>
+                        <p>Étudiante, Casablanca</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"La présentation pour mon pitch investisseur était parfaite. Bixo Digital a tout compris du premier coup."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">KM</div>
+                    <div class="author-info">
+                        <h4>Karim Mrani</h4>
+                        <p>Entrepreneur, Rabat</p>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card">
+                <div class="stars">★★★★★</div>
+                <p class="testimonial-text">"Mes followers ont triplé en 2 mois. Gestion réseaux impeccable. Je recommande à 100%."</p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">HA</div>
+                    <div class="author-info">
+                        <h4>Houda Amrani</h4>
+                        <p>Commerçante, Fès</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section" style="background: #f8f9ff;">
+    <div class="container">
+        <div class="section-header">
+            <span class="section-badge">Support</span>
+            <h2 class="section-title">Questions <span class="gradient">fréquentes</span></h2>
+            <p class="section-desc">Tout ce que vous devez savoir avant de vous lancer.</p>
+        </div>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFaq(this)">
+                    Comment passer une commande ? <i class="fa-regular fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-a">Créez votre compte gratuitement, choisissez votre service depuis la section Services et cliquez sur "Commander". Votre commande apparaît instantanément dans votre tableau de bord.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFaq(this)">
+                    Quels sont les délais de livraison ? <i class="fa-regular fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-a">Le délai moyen est de 24 à 48h selon le service. Pour les sites web, comptez 3 à 7 jours. Nous vous informons à chaque étape via votre tableau de bord.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFaq(this)">
+                    Comment suivre l'avancement de ma commande ? <i class="fa-regular fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-a">Connectez-vous à votre espace client. Vous y trouverez le statut en temps réel de chaque commande : Nouveau → En cours → Terminé. Vous pouvez aussi nous contacter directement via le chat intégré.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFaq(this)">
+                    Quels modes de paiement acceptez-vous ? <i class="fa-regular fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-a">Nous acceptons les virements bancaires, le paiement via Wave, PayPal et le cash. Les détails de paiement vous seront communiqués après confirmation de votre commande.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFaq(this)">
+                    Est-ce que je peux modifier ma commande après l'avoir passée ? <i class="fa-regular fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-a">Oui, tant que votre commande est au statut "Nouveau" ou "En cours", vous pouvez nous envoyer un message via votre tableau de bord pour apporter des modifications.</div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-q" onclick="toggleFaq(this)">
+                    Proposez-vous des révisions ? <i class="fa-regular fa-chevron-down faq-icon"></i>
+                </button>
+                <div class="faq-a">Absolument. Chaque service inclut des révisions. Le plan Pro inclut des révisions illimitées. Nous travaillons jusqu'à ce que vous soyez 100% satisfait.</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="#" class="logo footer-logo">
+                    <img src="bixo-logo.jpg" alt="Bixo" class="logo-img">
+                    <span class="logo-text" style="font-size:1.3rem;">Bixo Digital</span>
+                </a>
+                <p class="footer-about">Studio créatif digital basé au Maroc. Création, marketing, automation.</p>
+                <div class="social-icons">
+                    <a href="#" class="social-icon" target="_blank" title="Instagram">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" target="_blank" title="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                    </a>
+                    <a href="https://wa.me/message/77SIF6P3QZ65D1" class="social-icon" target="_blank" title="WhatsApp">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M11.99 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.986-1.406A9.96 9.96 0 0 0 12 22c5.523 0 10-4.477 10-10S17.513 2 11.99 2z"/></svg>
+                    </a>
+                    <a href="#" class="social-icon" target="_blank" title="TikTok">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.83a8.17 8.17 0 0 0 4.78 1.52V6.9a4.85 4.85 0 0 1-1.01-.21z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#services">CV Professionnel</a></li>
+                    <li><a href="#services">Social Media</a></li>
+                    <li><a href="#services">Meta Ads</a></li>
+                    <li><a href="#services">Design Graphique</a></li>
+                    <li><a href="#services">Sites Web</a></li>
+                    <li><a href="#services">Automation</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Liens</h4>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#process">Processus</a></li>
+                    <li><a href="#testimonials">Avis</a></li>
+                    <li><a href="#order">Commander</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="https://wa.me/message/77SIF6P3QZ65D1" target="_blank">WhatsApp</a></li>
+                    <li><a href="#order">Formulaire</a></li>
+                    <li><a href="#">Maroc</a></li>
+                    <li><a href="admin.html" style="color: #4a4a60;">Admin</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 Bixo Digital — Tous droits réservés
+        </div>
+    </div>
+</footer>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/message/77SIF6P3QZ65D1" target="_blank" title="WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- AUTH MODAL -->
+<div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+        <button class="modal-close" id="closeAuthModal"><i class="fa-regular fa-xmark"></i></button>
+        <div class="modal-tabs">
+            <button class="modal-tab active" data-tab="signup">S'inscrire</button>
+            <button class="modal-tab" data-tab="login">Se connecter</button>
+        </div>
+        <!-- Signup -->
+        <div id="panelSignup">
+            <div class="modal-logo">Bixo Digital</div>
+            <p class="modal-sub">Créez votre espace client</p>
+            <div class="mfg">
+                <label>Nom complet</label>
+                <input type="text" id="su-nom" placeholder="Votre nom">
+            </div>
+            <div class="mfg">
+                <label>Téléphone</label>
+                <input type="tel" id="su-tel" placeholder="+212 6...">
+            </div>
+            <div class="mfg">
+                <label>Email</label>
+                <input type="email" id="su-email" placeholder="vous@email.com">
+            </div>
+            <div class="mfg">
+                <label>Mot de passe</label>
+                <input type="password" id="su-pass" placeholder="Min. 6 caractères">
+            </div>
+            <button class="modal-btn" id="btnDoSignup">Créer mon compte</button>
+            <div class="or-divider">ou</div>
+            <button class="google-btn" id="btnGoogleSignup">
+                <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.6 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.5 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 20-8 20-20 0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.5 29.3 4 24 4c-7.6 0-14.2 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-1.9 13.6-5l-6.3-5.3C29.5 35.6 26.9 36.5 24 36.5c-5.2 0-9.6-3.5-11.2-8.2l-6.5 5C9.7 40.1 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.3 5.3C41.5 35.6 44 30.2 44 24c0-1.3-.1-2.7-.4-4z"/></svg>
+                Continuer avec Google
+            </button>
+            <div class="modal-err" id="suErr"></div>
+            <div class="modal-ok" id="suOk"></div>
+        </div>
+        <!-- Login -->
+        <div id="panelLogin" style="display: none;">
+            <div class="modal-logo">Bixo Digital</div>
+            <p class="modal-sub">Connectez-vous</p>
+            <div class="mfg">
+                <label>Email</label>
+                <input type="email" id="li-email" placeholder="vous@email.com">
+            </div>
+            <div class="mfg">
+                <label>Mot de passe</label>
+                <input type="password" id="li-pass" placeholder="Votre mot de passe">
+            </div>
+            <button class="modal-btn" id="btnDoLogin">Se connecter</button>
+            <div class="or-divider">ou</div>
+            <button class="google-btn" id="btnGoogleLogin">
+                <svg viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20H24v8h11.3C33.6 32.6 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.5 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20c11 0 20-8 20-20 0-1.3-.1-2.7-.4-4z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 16 19 13 24 13c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.5 29.3 4 24 4c-7.6 0-14.2 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-1.9 13.6-5l-6.3-5.3C29.5 35.6 26.9 36.5 24 36.5c-5.2 0-9.6-3.5-11.2-8.2l-6.5 5C9.7 40.1 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.7l6.3 5.3C41.5 35.6 44 30.2 44 24c0-1.3-.1-2.7-.4-4z"/></svg>
+                Continuer avec Google
+            </button>
+            <div class="modal-err" id="liErr"></div>
+        </div>
+        <!-- Logged In -->
+        <div id="panelLoggedIn" style="display: none;">
+            <div class="logged-panel">
+                <div class="logged-avatar" id="lgAvatar">?</div>
+                <div class="logged-name" id="lgName">—</div>
+                <div class="logged-id">ID: <strong id="lgId">—</strong></div>
+                <div class="logged-email" id="lgEmail">—</div>
+                <button class="logged-btn logged-btn-dash" id="btnGoDash">Mon tableau de bord</button>
+                <button class="logged-btn logged-btn-out" id="btnLogout">Se déconnecter</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase & Functions -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, setDoc, doc, getDoc, query, where, getDocs, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const app = initializeApp({
+        apiKey: "AIzaSyCiytQn1Ol6kOZJR0flnz5T-k0ESvaEUmE",
+        authDomain: "bixo-2.firebaseapp.com",
+        projectId: "bixo-2",
+        storageBucket: "bixo-2.firebasestorage.app",
+        messagingSenderId: "836027271699",
+        appId: "1:836027271699:web:cfcc573e5a343880380de6"
+    });
+
+    const db = getFirestore(app);
+    const auth = getAuth(app);
+    const $ = id => document.getElementById(id);
+
+    // Rendre db et auth accessibles globalement
+    window.db = db;
+    window.auth = auth;
+
+    // Auth state
+    onAuthStateChanged(auth, user => {
+        if (user) {
+            $('navSignupBtn').innerHTML = 'Mon espace <i class="fa-regular fa-arrow-right"></i>';
+            $('navLoginBtn').style.display = 'none';
+        } else {
+            $('navSignupBtn').innerHTML = 'S\'inscrire <i class="fa-regular fa-arrow-right"></i>';
+            $('navLoginBtn').style.display = '';
+        }
+    });
+
+    // Modal handlers
+    function openModal() { $('authModal').classList.add('open'); }
+    function closeModal() { $('authModal').classList.remove('open'); }
+
+    window.openAuthModal = (tab = 'signup') => {
+        openModal();
+        if (auth.currentUser) {
+            // show logged in panel
+            $('panelSignup').style.display = 'none';
+            $('panelLogin').style.display = 'none';
+            $('panelLoggedIn').style.display = 'block';
+            $('lgAvatar').textContent = (auth.currentUser.displayName || '?').split(' ').map(w => w[0]).join('').toUpperCase().slice(0,2);
+            $('lgName').textContent = auth.currentUser.displayName || 'Client';
+            $('lgId').textContent = auth.currentUser.uid.slice(0,8).toUpperCase();
+            $('lgEmail').textContent = auth.currentUser.email;
+        } else {
+            $('panelSignup').style.display = tab === 'signup' ? 'block' : 'none';
+            $('panelLogin').style.display = tab === 'login' ? 'block' : 'none';
+            $('panelLoggedIn').style.display = 'none';
+            document.querySelectorAll('.modal-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tab));
+        }
+    };
+
+    $('navLoginBtn').addEventListener('click', () => openAuthModal('login'));
+    $('navSignupBtn').addEventListener('click', () => openAuthModal(auth.currentUser ? 'loggedin' : 'signup'));
+
+    $('closeAuthModal').addEventListener('click', closeModal);
+    $('authModal').addEventListener('click', e => { if (e.target === $('authModal')) closeModal(); });
+
+    // Tab switching
+    document.querySelectorAll('.modal-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tab = btn.dataset.tab;
+            document.querySelectorAll('.modal-tab').forEach(t => t.classList.remove('active'));
+            btn.classList.add('active');
+            $('panelSignup').style.display = tab === 'signup' ? 'block' : 'none';
+            $('panelLogin').style.display = tab === 'login' ? 'block' : 'none';
+        });
+    });
+
+    // Signup
+    $('btnDoSignup').addEventListener('click', async () => {
+        const nom = $('su-nom').value.trim();
+        const tel = $('su-tel').value.trim();
+        const email = $('su-email').value.trim();
+        const pass = $('su-pass').value;
+        $('suErr').textContent = ''; $('suOk').textContent = '';
+        if (!nom || !tel || !email || !pass) { $('suErr').textContent = 'Tous les champs sont obligatoires.'; return; }
+        if (pass.length < 6) { $('suErr').textContent = 'Mot de passe min. 6 caractères.'; return; }
+        $('btnDoSignup').disabled = true; $('btnDoSignup').textContent = 'Création...';
+        try {
+            const cred = await createUserWithEmailAndPassword(auth, email, pass);
+            await updateProfile(cred.user, { displayName: nom });
+            await setDoc(doc(db, 'clients', cred.user.uid), { nom, tel, email, uid: cred.user.uid, createdAt: serverTimestamp() });
+            $('f-nom').value = nom; $('f-tel').value = tel; $('f-email').value = email;
+            $('suOk').textContent = '✅ Compte créé !';
+            setTimeout(() => closeModal(), 1200);
+        } catch (e) {
+            $('suErr').textContent = e.code === 'auth/email-already-in-use' ? 'Email déjà utilisé' : 'Erreur : ' + e.message;
+        } finally {
+            $('btnDoSignup').disabled = false; $('btnDoSignup').textContent = 'Créer mon compte';
+        }
+    });
+
+    // Login
+    $('btnDoLogin').addEventListener('click', async () => {
+        const email = $('li-email').value.trim();
+        const pass = $('li-pass').value;
+        $('liErr').textContent = '';
+        if (!email || !pass) { $('liErr').textContent = 'Remplissez tous les champs.'; return; }
+        $('btnDoLogin').disabled = true; $('btnDoLogin').textContent = 'Connexion...';
+        try {
+            await signInWithEmailAndPassword(auth, email, pass);
+            closeModal();
+        } catch (e) {
+            $('liErr').textContent = 'Email ou mot de passe incorrect.';
+        } finally {
+            $('btnDoLogin').disabled = false; $('btnDoLogin').textContent = 'Se connecter';
+        }
+    });
+
+    // Google Auth
+    const googleProvider = new GoogleAuthProvider();
+    async function handleGoogleAuth() {
+        try {
+            const result = await signInWithPopup(auth, googleProvider);
+            const user = result.user;
+            // Save to Firestore clients if new
+            const clientRef = doc(db, 'clients', user.uid);
+            const clientSnap = await getDoc(clientRef);
+            if (!clientSnap.exists()) {
+                await setDoc(clientRef, {
+                    nom: user.displayName || '',
+                    email: user.email || '',
+                    tel: '',
+                    uid: user.uid,
+                    createdAt: serverTimestamp()
+                });
+            }
+            closeModal();
+            checkPendingService();
+        } catch(e) {
+            console.error('Google auth error:', e);
+        }
+    }
+    $('btnGoogleSignup').addEventListener('click', handleGoogleAuth);
+    $('btnGoogleLogin').addEventListener('click', handleGoogleAuth);
+
+    // Logout
+    $('btnLogout').addEventListener('click', async () => {
+        await signOut(auth);
+        closeModal();
+    });
+
+    // Dashboard link
+    $('btnGoDash').addEventListener('click', () => {
+        window.location.href = 'dashboard-client.html';
+    });
+
+    // Fonction de commande rapide depuis les cartes
+    window.quickOrder = async (serviceName, servicePrice) => {
+        const user = auth.currentUser;
+        
+        if (!user) {
+            // Si l'utilisateur n'est pas connecté, ouvrir le modal d'inscription
+            openAuthModal('signup');
+            return;
+        }
+
+        // Récupérer le bouton cliqué
+        const buttons = document.querySelectorAll('.service-btn');
+        let clickedButton = null;
+        for (let btn of buttons) {
+            if (btn.onclick && btn.onclick.toString().includes(serviceName)) {
+                clickedButton = btn;
+                break;
+            }
+        }
+
+        if (clickedButton) {
+            clickedButton.classList.add('loading');
+            clickedButton.innerHTML = '<i class="fa-regular fa-spinner"></i> En cours...';
+        }
+
+        try {
+            // Récupérer les informations du client depuis Firestore
+            const clientDoc = await getDoc(doc(db, 'clients', user.uid));
+            const clientData = clientDoc.exists() ? clientDoc.data() : {};
+
+            // Créer la commande dans Firestore
+            await addDoc(collection(db, 'commandes'), {
+                nom: clientData.nom || user.displayName || user.email,
+                tel: clientData.tel || '',
+                email: clientData.email || user.email,
+                service: serviceName,
+                prix: servicePrice,
+                description: `Commande rapide : ${serviceName} - ${servicePrice}`,
+                statut: 'nouveau',
+                clientId: user.uid,
+                createdAt: serverTimestamp()
+            });
+
+            // Afficher le toast de confirmation
+            showToast('Commande envoyée !', `Votre commande "${serviceName}" a été créée avec succès.`);
+            
+        } catch (error) {
+            console.error('Erreur lors de la création de la commande:', error);
+            showToast('Erreur', 'Une erreur est survenue. Veuillez réessayer.', 'error');
+        } finally {
+            if (clickedButton) {
+                clickedButton.classList.remove('loading');
+                clickedButton.innerHTML = 'Commander <i class="fa-regular fa-arrow-right"></i>';
+            }
+        }
+    };
+
+    // Fonction pour afficher le toast
+    window.showToast = (title, message, type = 'success') => {
+        const toast = $('orderToast');
+        const toastTitle = $('toastTitle');
+        const toastMessage = $('toastMessage');
+        const toastIcon = toast.querySelector('.toast-icon');
+        
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        
+        if (type === 'error') {
+            toastIcon.style.background = '#ef4444';
+            toast.style.borderLeftColor = '#ef4444';
+        } else {
+            toastIcon.style.background = '#10b981';
+            toast.style.borderLeftColor = '#10b981';
+        }
+        
+        toast.classList.add('show');
+        
+        // Cacher automatiquement après 5 secondes
+        setTimeout(() => {
+            hideToast();
+        }, 5000);
+    };
+
+    window.hideToast = () => {
+        $('orderToast').classList.remove('show');
+    };
+
+    // Submit order (formulaire existant)
+    $('submitBtn').addEventListener('click', async () => {
+        const nom = $('f-nom').value.trim();
+        const tel = $('f-tel').value.trim();
+        const email = $('f-email').value.trim();
+        const service = $('f-service').value;
+        const desc = $('f-desc').value.trim();
+        $('msgOk').style.display = 'none'; $('msgErr').style.display = 'none';
+        if (!nom || !tel || !service || !desc) { alert('Remplissez tous les champs obligatoires.'); return; }
+        $('submitBtn').disabled = true; $('submitBtn').innerHTML = 'Envoi...';
+        try {
+            await addDoc(collection(db, 'commandes'), {
+                nom, tel, email: email || null, service, description: desc,
+                statut: 'nouveau', clientId: auth.currentUser?.uid || null, createdAt: serverTimestamp()
+            });
+            $('msgOk').style.display = 'block';
+            $('f-nom').value = $('f-tel').value = $('f-email').value = $('f-desc').value = '';
+            $('f-service').selectedIndex = 0;
+            $('submitBtn').style.display = 'none';
+        } catch (e) {
+            $('msgErr').style.display = 'block';
+        } finally {
+            $('submitBtn').disabled = false; $('submitBtn').innerHTML = 'Envoyer ma commande <i class="fa-regular fa-arrow-right"></i>';
+        }
+    });
+</script>
+
+<!-- Scroll reveal style -->
+<style>
+    .logged-panel { text-align: center; }
+    .logged-avatar {
+        width: 64px; height: 64px; border-radius: 50%;
+        background: var(--gradient-1); display: flex;
+        align-items: center; justify-content: center;
+        font-weight: 700; font-size: 1.4rem; color: white;
+        margin: 0 auto 14px;
+    }
+    .logged-name { font-weight: 700; font-size: 1.2rem; margin-bottom: 4px; }
+    .logged-id { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+    .logged-email { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 24px; }
+    .logged-btn { width: 100%; padding: 12px; border-radius: 12px; font-weight: 600; border: none; cursor: pointer; margin-bottom: 8px; font-family: 'Inter', sans-serif; }
+    .logged-btn-dash { background: var(--gradient-1); color: white; }
+    .logged-btn-out { background: #fee2e2; color: #991b1b; }
+
+        opacity: 0.7;
+        cursor: wait;
+    }
+
+    .service-btn.loading i {
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+
+    /* FAQ */
+    .faq-list { max-width: 760px; margin: 48px auto 0; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { background: #fff; border: 1.5px solid #e5e7eb; border-radius: 14px; overflow: hidden; transition: border-color .2s; }
+    .faq-item.open { border-color: var(--primary); }
+    .faq-q {
+        width: 100%; padding: 18px 22px; background: none; border: none;
+        display: flex; justify-content: space-between; align-items: center;
+        font-family: 'Inter', sans-serif; font-weight: 600; font-size: .95rem;
+        color: var(--text-dark); cursor: pointer; text-align: left; gap: 12px;
+    }
+    .faq-icon { transition: transform .3s; flex-shrink: 0; color: var(--primary); }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+    .faq-a {
+        max-height: 0; overflow: hidden;
+        transition: max-height .35s ease, padding .3s;
+        font-size: .88rem; color: var(--text-muted); line-height: 1.7;
+        padding: 0 22px;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+</style>
+
+<script>
+    // FAQ toggle
+    window.toggleFaq = (btn) => {
+        const item = btn.parentElement;
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+    };
+    const express = require("express");
+const fetch = require("node-fetch");
+const app = express();
+
+app.use(express.json());
+
+app.post("/discord-command", async (req, res) => {
+    const clientName = req.body.name || "Unknown";
+    const command = req.body.command || "No command";
+
+    // Send message to Discord
+    await fetch("https://discord.com/api/webhooks/1475638441332179117/ZylkDMxbPSsZwnt2KJEd9QZl_DQeHEctqHqE2f8uc7SBqS_C056pC80EMqLuVXKQVxFT", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ content: `Client ${clientName} did: ${command}` })
+    });
+
+    res.send("Command sent to Discord!");
+});
+
+app.listen(3000, () => console.log("Server running on port 3000"));
+</script>
+
+</body>
+</html>

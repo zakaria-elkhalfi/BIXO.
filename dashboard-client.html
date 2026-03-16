@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bixo Digital">
+    <meta name="theme-color" content="#1A6FFF">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" href="logo/logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace — Bixo Digital</title>
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1A6FFF;
+            --primary-light: #4A8FFF;
+            --primary-dark: #0056D6;
+            --primary-lighter: #EBF2FF;
+            --secondary: #10B981;
+            --warning: #F59E0B;
+            --danger: #EF4444;
+            --dark: #0A0F1E;
+            --dark-card: #152034;
+            --dark-sidebar: #0C1324;
+            --text-primary: #FFFFFF;
+            --text-secondary: #A0B3D9;
+            --text-muted: #6B7A99;
+            --border-dark: #1E2A3A;
+            --border-light: #E4EAF5;
+            --bg-light: #F6F9FF;
+            --success-light: #D1FAE5;
+            --warning-light: #FEF3C7;
+            --danger-light: #FEE2E2;
+            --gradient-1: linear-gradient(135deg, #1A6FFF, #4A8FFF);
+            --gradient-2: linear-gradient(135deg, #F59E0B, #EF4444);
+            --gradient-3: linear-gradient(135deg, #10B981, #1A6FFF);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 8px 24px rgba(26, 111, 255, 0.15);
+            --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.3);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            
+            /* Sidebar dimensions */
+            --sidebar-width: 280px;
+            --header-height: 70px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--dark);
+            min-height: 100vh;
+        }
+
+        /* LOADING SCREEN */
+        #loadScreen {
+            position: fixed;
+            inset: 0;
+            background: var(--dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .spin-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: white;
+        }
+
+        .spin-logo span {
+            color: var(--primary);
+        }
+
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* LOGIN SCREEN */
+        #loginScreen {
+            display: none;
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+            background-image: radial-gradient(circle at 30% 30%, rgba(26, 111, 255, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 70% 70%, rgba(16, 185, 129, 0.15) 0%, transparent 50%);
+        }
+
+        .login-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 8px;
+        }
+
+        .login-logo span {
+            color: var(--primary);
+        }
+
+        .login-sub {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid var(--border-dark);
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 111, 255, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 8px;
+        }
+
+        .login-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 111, 255, 0.3);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 12px;
+        }
+
+        .login-link {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 16px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .login-link:hover {
+            color: var(--primary);
+        }
+
+        /* DASHBOARD LAYOUT */
+        #dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark-sidebar);
+            border-right: 1px solid var(--border-dark);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 200;
+            transition: all 0.3s ease;
+        }
+
+        .sidebar-header {
+            padding: 24px 24px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .sidebar-logo {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            font-size: 1.6rem;
+            color: white;
+            text-decoration: none;
+        }
+
+        .sidebar-logo span {
+            color: var(--primary);
+        }
+
+        .sidebar-user {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1.1rem;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .user-id {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            flex: 1;
+            padding: 24px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: rgba(26, 111, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(26, 111, 255, 0.3);
+        }
+
+        .nav-item .badge {
+            position: absolute;
+            right: 16px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.6rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .sidebar-footer {
+            padding: 20px 16px;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .logout-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 18px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .logout-nav-item:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .logout-nav-item i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            background: var(--bg-light);
+        }
+
+        /* Header */
+        .main-header {
+            height: var(--header-height);
+            background: white;
+            border-bottom: 1px solid var(--border-light);
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--dark);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .page-title i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .new-order-btn {
+            padding: 8px 18px;
+            border-radius: 60px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .new-order-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(26, 111, 255, 0.3);
+        }
+
+        .new-order-btn i {
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            padding: 8px 18px;
+            border-radius: 60px;
+            border: 1.5px solid var(--border-light);
+            background: transparent;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: var(--danger-light);
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 28px 24px;
+            max-width: 1200px;
+        }
+
+        /* Welcome Card */
+        .welcome-card {
+            background: linear-gradient(135deg, var(--dark-sidebar) 0%, #152034 100%);
+            border-radius: var(--radius-lg);
+            padding: 28px 32px;
+            margin-bottom: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-dark);
+        }
+
+        .welcome-card::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(26, 111, 255, 0.15) 0%, transparent 70%);
+        }
+
+        .welcome-text h2 {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: white;
+            margin-bottom: 4px;
+        }
+
+        .welcome-text p {
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+        }
+
+        .client-id-box {
+            background: rgba(26, 111, 255, 0.15);
+            border: 1px solid rgba(26, 111, 255, 0.25);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            text-align: center;
+            flex-shrink: 0;
+            backdrop-filter: blur(4px);
+        }
+
+        .client-id-label {
+            font-size: 0.65rem;
+            color: var(--primary-light);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .client-id-value {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: white;
+            letter-spacing: 2px;
+        }
+
+        .client-id-hint {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px;
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .stat-header i {
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        .stat-number.blue { color: var(--primary); }
+        .stat-number.orange { color: var(--warning); }
+        .stat-number.purple { color: #8B5CF6; }
+        .stat-number.green { color: var(--secondary); }
+
+        /* Orders List */
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .order-card {
+            background: white;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 20px 22px;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .order-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .order-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+        }
+
+        .order-card.s-nouveau::before { background: var(--primary); }
+        .order-card.s-en-cours::before { background: var(--warning); }
+        .order-card.s-livre::before { background: var(--secondary); }
+        .order-card.s-annule::before { background: var(--danger); }
+
+        .order-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .order-service {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark);
+        }
+
+        .order-date {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        .order-description {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .order-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .status-pill.nouveau {
+            background: var(--primary-lighter);
+            color: var(--primary);
+        }
+
+        .status-pill.encours {
+            background: var(--warning-light);
+            color: #B45309;
+        }
+
+        .status-pill.livre {
+            background: var(--success-light);
+            color: #065F46;
+        }
+
+        .status-pill.annule {
+            background: var(--danger-light);
+            color: #991B1B;
+        }
+
+        .progress-indicator {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 160px;
+        }
+
+        .progress-bars {
+            display: flex;
+            gap: 4px;
+        }
+
+        .progress-bar {
+            flex: 1;
+            height: 5px;
+            border-radius: 3px;
+            background: var(--border-light);
+            transition: background 0.3s;
+        }
+
+        .progress-bar.done-blue { background: var(--primary); }
+        .progress-bar.done-orange { background: var(--warning); }
+        .progress-bar.done-green { background: var(--secondary); }
+
+        .progress-label {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: var(--border-light);
+        }
+
+        .empty-state p {
+            margin-bottom: 16px;
+        }
+
+        /* CHAT SECTION */
+        #tabChat {
+            display: none;
+        }
+
+        .chat-container {
+            background: white;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            height: 600px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background: var(--dark-sidebar);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: white;
+        }
+
+        .chat-header-info h3 {
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .chat-header-info p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        .chat-online {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--secondary);
+            margin-left: auto;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: #F8FAFF;
+        }
+
+        .message-row {
+            display: flex;
+            flex-direction: column;
+            max-width: 75%;
+        }
+
+        .message-row.me {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .message-row.other {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+
+        .message-sender {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .message-bubble {
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .message-row.me .message-bubble {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-row.other .message-bubble {
+            background: white;
+            color: var(--dark);
+            border: 1.5px solid var(--border-light);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            gap: 10px;
+            background: white;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1.5px solid var(--border-light);
+            border-radius: 60px;
+            font-size: 0.85rem;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 111, 255, 0.1);
+        }
+
+        .chat-send {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .chat-send:hover {
+            background: var(--primary-dark);
+            transform: scale(1.05);
+        }
+
+        .chat-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .chat-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 20px;
+            line-height: 1.8;
+        }
+
+        /* FILES SECTION */
+        #tabFiles {
+            display: none;
+        }
+
+        .upload-zone {
+            border: 2.5px dashed var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 40px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s;
+            background: white;
+            position: relative;
+        }
+
+        .upload-zone:hover,
+        .upload-zone.drag {
+            border-color: var(--primary);
+            background: var(--primary-lighter);
+        }
+
+        .upload-zone input {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .upload-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        .upload-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+
+        .upload-sub {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .upload-types {
+            margin-top: 12px;
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            background: var(--bg-light);
+            border-radius: 60px;
+            padding: 6px 16px;
+            display: inline-block;
+        }
+
+        /* File Queue */
+        .file-queue {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .queue-item {
+            background: white;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .queue-icon {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .queue-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .queue-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .queue-size {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .queue-error {
+            color: var(--danger);
+            font-size: 0.7rem;
+            margin-top: 2px;
+        }
+
+        .queue-remove {
+            background: var(--danger-light);
+            border: none;
+            color: var(--danger);
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .queue-remove:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        .progress-bar-container {
+            height: 4px;
+            background: var(--border-light);
+            border-radius: 2px;
+            margin-top: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 2px;
+            width: 0;
+            transition: width 0.3s;
+        }
+
+        .send-files-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: all 0.2s;
+            box-shadow: 0 6px 16px rgba(26, 111, 255, 0.2);
+        }
+
+        .send-files-btn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 111, 255, 0.3);
+        }
+
+        .send-files-btn:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .upload-success {
+            display: none;
+            text-align: center;
+            color: var(--secondary);
+            font-weight: 600;
+            padding: 12px;
+        }
+
+        .upload-error {
+            display: none;
+            text-align: center;
+            color: var(--danger);
+            font-size: 0.85rem;
+            padding: 10px;
+        }
+
+        /* Sent Files */
+        .sent-section {
+            margin-top: 32px;
+        }
+
+        .sent-title {
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 16px;
+        }
+
+        .sent-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sent-item {
+            background: white;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+
+        .sent-item:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .sent-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .sent-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .sent-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .sent-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .sent-status {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .sent-status.sent { color: var(--primary); }
+        .sent-status.seen { color: var(--secondary); }
+
+        .sent-download {
+            padding: 6px 14px;
+            background: var(--bg-light);
+            border: 1.5px solid var(--border-light);
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--dark);
+            text-decoration: none;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .sent-download:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-lighter);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 15, 30, 0.9);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--bg-light);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--danger-light);
+            color: var(--danger);
+        }
+
+        .modal-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--dark);
+            margin-bottom: 24px;
+        }
+
+        .modal-field {
+            margin-bottom: 16px;
+        }
+
+        .modal-field label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .modal-field select,
+        .modal-field textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid var(--border-light);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .modal-field select:focus,
+        .modal-field textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 111, 255, 0.1);
+        }
+
+        .modal-field textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .modal-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+
+        .modal-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(26, 111, 255, 0.3);
+        }
+
+        .modal-submit:disabled {
+            opacity: 0.6;
+            transform: none;
+            cursor: not-allowed;
+        }
+
+        .modal-success {
+            display: none;
+            text-align: center;
+            color: var(--secondary);
+            font-weight: 600;
+            padding: 12px;
+        }
+
+        .modal-error {
+            display: none;
+            text-align: center;
+            color: var(--danger);
+            font-size: 0.85rem;
+            padding: 10px;
+        }
+
+        /* WhatsApp Float */
+        .wa-float {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 999;
+            background: #25D366;
+            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse-wa 2s infinite;
+        }
+
+        @keyframes pulse-wa {
+            0%, 100% { box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4); }
+            50% { box-shadow: 0 8px 32px rgba(37, 211, 102, 0.7), 0 0 0 8px rgba(37, 211, 102, 0.1); }
+        }
+
+        .wa-float:hover {
+            background: #20B859;
+            transform: translateY(-3px) scale(1.05);
+            animation: none;
+        }
+
+        .wa-float svg {
+            width: 28px;
+            height: 28px;
+            fill: white;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--border-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .header-right .logout-btn span {
+                display: none;
+            }
+
+            .header-right .new-order-btn span {
+                display: none;
+            }
+
+            .header-right .new-order-btn i {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- WhatsApp Float -->
+<a class="wa-float" href="https://wa.me/message/77SIF6P3QZ65D1" target="_blank" rel="noopener" title="WhatsApp">
+    <svg viewBox="0 0 32 32">
+        <path d="M16 2C8.28 2 2 8.28 2 16c0 2.44.65 4.73 1.78 6.72L2 30l7.5-1.75A13.93 13.93 0 0 0 16 30c7.72 0 14-6.28 14-14S23.72 2 16 2zm0 25.5c-2.18 0-4.22-.59-5.97-1.62l-.43-.25-4.45 1.04 1.06-4.33-.28-.45A11.44 11.44 0 0 1 4.5 16C4.5 9.6 9.6 4.5 16 4.5S27.5 9.6 27.5 16 22.4 27.5 16 27.5zm6.26-8.47c-.34-.17-2.02-.99-2.33-1.1-.31-.12-.54-.17-.77.17-.23.34-.88 1.1-1.08 1.33-.2.23-.4.26-.74.09-.34-.17-1.44-.53-2.74-1.69-1.01-.9-1.7-2.01-1.9-2.35-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.6.17-.2.23-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.77-1.86-1.06-2.55-.28-.67-.56-.58-.77-.59h-.65c-.23 0-.6.09-.91.43-.31.34-1.2 1.17-1.2 2.85s1.22 3.3 1.39 3.53c.17.23 2.4 3.67 5.82 5.14.81.35 1.45.56 1.94.72.82.26 1.56.22 2.15.13.66-.1 2.02-.82 2.3-1.62.28-.8.28-1.48.2-1.62-.09-.14-.31-.23-.65-.4z"/>
+    </svg>
+</a>
+
+<!-- LOADING -->
+<div id="loadScreen">
+    <div class="spin-logo">Bixo<span>.</span>Digital</div>
+    <div class="spinner"></div>
+</div>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+    <div class="login-card">
+        <div class="login-logo">Bixo<span>.</span>Digital</div>
+        <p class="login-sub">Mon espace client</p>
+        <div class="input-group">
+            <label>Email</label>
+            <input id="li-email" type="email" placeholder="votre@email.com">
+        </div>
+        <div class="input-group">
+            <label>Mot de passe</label>
+            <input id="li-pass" type="password" placeholder="••••••••">
+        </div>
+        <button class="login-btn" id="btnLogin">Se connecter</button>
+        <div class="login-error" id="liErr"></div>
+        <div class="login-link" onclick="window.location.href='index.html'">← Retour au site</div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-logo">Bixo<span>.</span>Digital</a>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">?</div>
+                <div class="user-info">
+                    <div class="user-name" id="sidebarName">—</div>
+                    <div class="user-id" id="sidebarId">ID: —</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="orders">
+                    <i class="fa-regular fa-clipboard-list"></i>
+                    <span>Mes commandes</span>
+                    <span class="badge" id="sidebarOrdersBadge"></span>
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <i class="fa-regular fa-message"></i>
+                    <span>Messages Admin</span>
+                    <span class="badge" id="sidebarChatBadge"></span>
+                </button>
+                <button class="nav-item" data-tab="files">
+                    <i class="fa-regular fa-file"></i>
+                    <span>Mes fichiers</span>
+                    <span class="badge" id="sidebarFilesBadge"></span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-nav-item" id="btnLogout">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fa-regular fa-bars"></i>
+                    </button>
+                    <span class="page-title" id="pageTitle">
+                        <i class="fa-regular fa-clipboard-list"></i>
+                        Mes commandes
+                    </span>
+                </div>
+                <div class="header-right">
+                    <button class="new-order-btn" id="btnNewOrderHeader">
+                        <i class="fa-regular fa-plus"></i>
+                        <span>Nouvelle commande</span>
+                    </button>
+                    <button class="logout-btn" id="btnLogoutHeader">
+                        <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                        <span>Déconnexion</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Welcome Card -->
+                <div class="welcome-card">
+                    <div class="welcome-text">
+                        <h2 id="welcomeName">Bonjour 👋</h2>
+                        <p id="welcomeEmail">—</p>
+                    </div>
+                    <div class="client-id-box">
+                        <div class="client-id-label">Votre ID Client</div>
+                        <div class="client-id-value" id="clientId">—</div>
+                        <div class="client-id-hint">Pour suivre vos commandes</div>
+                    </div>
+                </div>
+
+                <!-- STATS -->
+                <div class="stats-grid" id="statsSection">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Total</span>
+                            <i class="fa-regular fa-chart-pie"></i>
+                        </div>
+                        <div class="stat-number blue" id="st-total">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Nouvelles</span>
+                            <i class="fa-regular fa-clock"></i>
+                        </div>
+                        <div class="stat-number orange" id="st-new">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">En cours</span>
+                            <i class="fa-regular fa-gear"></i>
+                        </div>
+                        <div class="stat-number purple" id="st-prog">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <span class="stat-label">Livrées</span>
+                            <i class="fa-regular fa-circle-check"></i>
+                        </div>
+                        <div class="stat-number green" id="st-done">0</div>
+                    </div>
+                </div>
+
+                <!-- ORDERS TAB -->
+                <div id="tabOrders">
+                    <div class="orders-list" id="ordersList">
+                        <div class="empty-state">
+                            <i class="fa-regular fa-spinner fa-spin"></i>
+                            <p>Chargement...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHAT TAB -->
+                <div id="tabChat">
+                    <div class="chat-container">
+                        <div class="chat-header">
+                            <div class="chat-avatar">🛡️</div>
+                            <div class="chat-header-info">
+                                <h3>Bixo Digital — Admin</h3>
+                                <p>Répond en général sous 2h</p>
+                            </div>
+                            <div class="chat-online" title="En ligne"></div>
+                        </div>
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-empty">
+                                👋 <strong>Bonjour !</strong><br><br>
+                                Posez vos questions ici.<br>
+                                L'admin vous répondra directement.
+                            </div>
+                        </div>
+                        <div class="chat-input-area">
+                            <input class="chat-input" id="chatInput" type="text" placeholder="Écrivez votre message...">
+                            <button class="chat-send" id="chatSendBtn">
+                                <i class="fa-regular fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILES TAB -->
+                <div id="tabFiles">
+                    <!-- Upload Zone -->
+                    <div class="upload-zone" id="uploadZone">
+                        <input type="file" id="fileInput" multiple accept=".png,.jpg,.jpeg,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.mp4,.mov">
+                        <div class="upload-icon">📁</div>
+                        <div class="upload-title">Glissez vos fichiers ici</div>
+                        <div class="upload-sub">ou cliquez pour sélectionner</div>
+                        <div class="upload-types">PNG · JPG · PDF · DOCX · XLSX · PPTX · ZIP · MP4 — max 5MB</div>
+                    </div>
+
+                    <!-- File Queue -->
+                    <div class="file-queue" id="fileQueue"></div>
+
+                    <!-- Send Button -->
+                    <button class="send-files-btn" id="btnSendFiles" style="display: none;">
+                        <i class="fa-regular fa-cloud-arrow-up"></i>
+                        Envoyer à l'admin
+                    </button>
+                    <div class="upload-success" id="uploadOk">
+                        <i class="fa-regular fa-circle-check"></i>
+                        Fichiers envoyés avec succès !
+                    </div>
+                    <div class="upload-error" id="uploadErr"></div>
+
+                    <!-- Sent Files -->
+                    <div class="sent-section">
+                        <div class="sent-title">📂 Fichiers envoyés</div>
+                        <div class="sent-list" id="sentList"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- NEW ORDER MODAL -->
+<div class="modal-overlay" id="orderModal">
+    <div class="modal">
+        <button class="modal-close" id="closeOrderModal">
+            <i class="fa-regular fa-xmark"></i>
+        </button>
+        <div class="modal-title">📋 Nouvelle commande</div>
+        <div class="modal-field">
+            <label>Service souhaité</label>
+            <select id="m-service">
+                <option value="" disabled selected>— Choisissez un service —</option>
+                <option value="CV Professionnel — 30 DH">📄 CV Professionnel — 30 DH</option>
+                <option value="Social Media Management — 500 MAD">📱 Social Media Management — 500 MAD</option>
+                <option value="Meta Ads Management — 300$">🎯 Meta Ads Management — 300$</option>
+                <option value="Design Graphique — 100 MAD">🎨 Design Graphique — 100 MAD</option>
+                <option value="Création de Site Web — 150$">🌐 Création de Site Web — 150$</option>
+                <option value="Programmation PLC — 600$">⚙️ Programmation PLC — 600$</option>
+            </select>
+        </div>
+        <div class="modal-field">
+            <label>Description</label>
+            <textarea id="m-desc" placeholder="Décrivez votre besoin en détail..."></textarea>
+        </div>
+        <button class="modal-submit" id="btnSubmitOrder">Envoyer la commande</button>
+        <div class="modal-success" id="mOk">✅ Commande envoyée !</div>
+        <div class="modal-error" id="mErr">❌ Erreur, veuillez réessayer.</div>
+    </div>
+</div>
+
+<!-- FIREBASE SCRIPT (Identique à l'original) -->
+<script type="module">
+    import { initializeApp }   from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, getDocs, getDoc, onSnapshot,
+             setDoc, doc, query, where, orderBy, serverTimestamp, updateDoc }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+    const app = initializeApp({
+      apiKey:"AIzaSyCiytQn1Ol6kOZJR0flnz5T-k0ESvaEUmE",
+      authDomain:"bixo-2.firebaseapp.com",
+      projectId:"bixo-2",
+      storageBucket:"bixo-2.firebasestorage.app",
+      messagingSenderId:"836027271699",
+      appId:"1:836027271699:web:cfcc573e5a343880380de6"
+    });
+    
+    const db      = getFirestore(app);
+    const auth = getAuth(app);
+    const $    = id => document.getElementById(id);
+
+    let clientProfile = null;
+    let unsubOrders   = null;
+    let unsubChat     = null;
+    let currentTab    = "orders";
+
+    // Auth state
+    onAuthStateChanged(auth, user => {
+      $("loadScreen").style.display = "none";
+      if(user){
+        $("loginScreen").style.display = "none";
+        $("dashboard").style.display   = "block";
+        setupHeader(user);
+        loadProfile(user);
+        startOrdersListener(user);
+        startChatListener(user);
+        initFiles(user);
+        
+        // Update sidebar
+        const name = user.displayName || user.email;
+        const initials = name.split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,2);
+        $("sidebarAvatar").textContent = initials;
+        $("sidebarName").textContent = name;
+        $("sidebarId").textContent = "ID: " + user.uid.slice(0,8).toUpperCase();
+      } else {
+        if(unsubOrders) unsubOrders();
+        if(unsubChat)   unsubChat();
+        $("loginScreen").style.display = "flex";
+        $("dashboard").style.display   = "none";
+      }
+    });
+
+    // Menu toggle
+    $("menuToggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      const sidebar = document.getElementById("sidebar");
+      const menuToggle = document.getElementById("menuToggle");
+      if (window.innerWidth <= 768) {
+        if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidebar.classList.remove("open");
+        }
+      }
+    });
+
+    // Tabs - Sidebar navigation
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        
+        const titleMap = {
+          "orders": '<i class="fa-regular fa-clipboard-list"></i> Mes commandes',
+          "chat": '<i class="fa-regular fa-message"></i> Messages Admin',
+          "files": '<i class="fa-regular fa-file"></i> Mes fichiers'
+        };
+        $("pageTitle").innerHTML = titleMap[currentTab];
+        
+        $("tabOrders").style.display = currentTab === "orders" ? "block" : "none";
+        $("tabChat").style.display   = currentTab === "chat"   ? "block" : "none";
+        $("tabFiles").style.display  = currentTab === "files"  ? "block" : "none";
+        
+        // Hide stats on non-orders tabs
+        $("statsSection").style.display = currentTab === "orders" ? "grid" : "none";
+        
+        if(currentTab === "chat") {
+          $("sidebarChatBadge").style.display = "none";
+          $("chatTabBadge").style.display = "none";
+          $("headerNotif").style.display = "none";
+          scrollChat();
+        }
+        
+        if (window.innerWidth <= 768) {
+          document.getElementById("sidebar").classList.remove("open");
+        }
+      });
+    });
+
+    // Logout handlers
+    const logout = () => signOut(auth);
+    $("btnLogout").addEventListener("click", logout);
+    $("btnLogoutHeader").addEventListener("click", logout);
+
+    // New order buttons
+    $("btnNewOrderHeader").addEventListener("click", () => $("orderModal").classList.add("open"));
+    $("closeOrderModal").addEventListener("click", () => $("orderModal").classList.remove("open"));
+    $("orderModal").addEventListener("click", e => { if(e.target===$("orderModal")) $("orderModal").classList.remove("open"); });
+
+    function setupHeader(user){
+      const name    = user.displayName || user.email;
+      const initials= name.split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,2);
+      const shortId = user.uid.slice(0,8).toUpperCase();
+      $("welcomeName").textContent  = "Bonjour, " + name.split(" ")[0] + " 👋";
+      $("welcomeEmail").textContent = user.email;
+      $("clientId").textContent    = shortId;
+    }
+
+    async function loadProfile(user){
+      try {
+        const snap = await getDoc(doc(db,"clients",user.uid));
+        clientProfile = snap.exists() ? snap.data() : { nom: user.displayName||user.email, tel:"", email:user.email, uid:user.uid };
+        if(clientProfile.nom){
+          const initials = clientProfile.nom.split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,2);
+          $("sidebarAvatar").textContent = initials;
+          $("sidebarName").textContent = clientProfile.nom;
+          $("welcomeName").textContent = "Bonjour, " + clientProfile.nom.split(" ")[0] + " 👋";
+        }
+      } catch(e){
+        clientProfile = { nom: user.displayName||user.email, tel:"", email:user.email };
+      }
+    }
+
+    // Orders Listener
+    function startOrdersListener(user){
+      if(unsubOrders) unsubOrders();
+      let byUid = [], byEmail = [];
+
+      function merge(){
+        const seen = new Set(), all = [];
+        [...byUid,...byEmail].forEach(o => { if(!seen.has(o.id)){ seen.add(o.id); all.push(o); }});
+        all.sort((a,b)=>{
+          const ta = a.createdAt?.toDate ? a.createdAt.toDate().getTime():0;
+          const tb = b.createdAt?.toDate ? b.createdAt.toDate().getTime():0;
+          return tb-ta;
+        });
+        renderOrders(all);
+        
+        // Update sidebar badge
+        const newCount = all.filter(o => o.statut === "nouveau").length;
+        if(newCount > 0 && currentTab !== "orders") {
+          $("sidebarOrdersBadge").style.display = "flex";
+          $("sidebarOrdersBadge").textContent = newCount > 9 ? "9+" : newCount;
+        } else {
+          $("sidebarOrdersBadge").style.display = "none";
+        }
+      }
+
+      const u1 = onSnapshot(query(collection(db,"commandes"),where("clientId","==",user.uid)), s=>{byUid=s.docs.map(d=>({id:d.id,...d.data()}));merge();});
+      const u2 = onSnapshot(query(collection(db,"commandes"),where("email","==",user.email)),   s=>{byEmail=s.docs.map(d=>({id:d.id,...d.data()}));merge();});
+      unsubOrders = () => { u1(); u2(); };
+    }
+
+    function renderOrders(orders){
+      $("st-total").textContent = orders.length;
+      $("st-new").textContent   = orders.filter(o=>o.statut==="nouveau").length;
+      $("st-prog").textContent  = orders.filter(o=>o.statut==="en-cours").length;
+      $("st-done").textContent  = orders.filter(o=>o.statut==="livré").length;
+
+      const list = $("ordersList");
+      if(!orders.length){
+        list.innerHTML = `<div class="empty-state">
+          <i class="fa-regular fa-inbox"></i>
+          <p>Pas encore de commande.</p>
+          <button class="new-order-btn" onclick="document.getElementById('orderModal').classList.add('open')" style="display: inline-flex;">
+            <i class="fa-regular fa-plus"></i>
+            Ma première commande
+          </button>
+        </div>`;
+        return;
+      }
+
+      const statusClasses = {
+        "nouveau": "nouveau",
+        "en-cours": "encours",
+        "livré": "livre",
+        "annulé": "annule"
+      };
+
+      function progress(statut){
+        const steps = statut === "livré" ? 4 : statut === "en-cours" ? 2 : statut === "nouveau" ? 1 : 0;
+        const color = statut === "livré" ? "done-green" : statut === "en-cours" ? "done-orange" : "done-blue";
+        const label = statut === "livré" ? "✅ Livrée" : statut === "en-cours" ? "🔄 En traitement" : statut === "nouveau" ? "⏳ En attente" : "❌ Annulée";
+        
+        let bars = '';
+        for(let i = 0; i < 4; i++) {
+          bars += `<div class="progress-bar ${i < steps ? color : ''}"></div>`;
+        }
+        
+        return `<div class="progress-indicator">
+          <div class="progress-bars">${bars}</div>
+          <div class="progress-label">${label}</div>
+        </div>`;
+      }
+
+      list.innerHTML = orders.map(o => {
+        const dt  = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric"}):"—";
+        const cls = o.statut ? o.statut : "nouveau";
+        const statusClass = statusClasses[cls] || "nouveau";
+        const statusPill = cls === "nouveau" ? "status-pill nouveau" : 
+                           cls === "en-cours" ? "status-pill encours" :
+                           cls === "livré" ? "status-pill livre" :
+                           cls === "annulé" ? "status-pill annule" : "status-pill nouveau";
+        
+        const statusText = cls === "nouveau" ? "Nouvelle" :
+                          cls === "en-cours" ? "En cours" :
+                          cls === "livré" ? "Livrée" :
+                          cls === "annulé" ? "Annulée" : "Nouvelle";
+
+        return `<div class="order-card s-${cls}">
+          <div class="order-header">
+            <div class="order-service">${o.service || "—"}</div>
+            <div class="order-date">📅 ${dt}</div>
+          </div>
+          <div class="order-description">${o.description || "—"}</div>
+          <div class="order-footer">
+            <span class="${statusPill}">${statusText}</span>
+            ${progress(cls)}
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    // Chat Listener
+    function startChatListener(user){
+      if(unsubChat) unsubChat();
+      const msgsRef = collection(db,"conversations",user.uid,"messages");
+      unsubChat = onSnapshot(
+        query(msgsRef, orderBy("createdAt","asc")),
+        snap => {
+          const msgs = snap.docs.map(d=>({id:d.id,...d.data()}));
+          renderChat(msgs);
+          if(currentTab !== "chat"){
+            const unread = msgs.filter(m => m.sender==="admin" && !m.readByClient).length;
+            if(unread > 0){
+              $("sidebarChatBadge").style.display = "flex";
+              $("sidebarChatBadge").textContent   = unread > 9 ? "9+" : unread;
+            } else {
+              $("sidebarChatBadge").style.display = "none";
+            }
+          }
+        }
+      );
+    }
+
+    function renderChat(msgs){
+      const container = $("chatMessages");
+      if(!msgs.length){
+        container.innerHTML = `<div class="chat-empty">
+          👋 <strong>Bonjour !</strong><br><br>
+          Posez vos questions ici.<br>
+          L'admin vous répondra directement.
+        </div>`;
+        return;
+      }
+      container.innerHTML = msgs.map(m => {
+        const isMe = m.sender === "client";
+        const time = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) : "";
+        const name = isMe ? "Vous" : "Admin Bixo";
+
+        if(m.fileURL){
+          const isImg = (m.fileType||"").startsWith("image/");
+          const bubble = isImg
+            ? `<img src="${m.fileURL}" style="max-width:200px;border-radius:8px;display:block;margin-bottom:6px" alt="${escHtml(m.fileName||'')}"><a href="${m.fileURL}" target="_blank" style="color:white;font-size:.7rem">⬇️ Télécharger</a>`
+            : `<div style="display:flex;align-items:center;gap:8px"><span style="font-size:1.2rem">📄</span><div><div style="font-weight:600;font-size:.8rem">${escHtml(m.fileName||"Fichier")}</div><a href="${m.fileURL}" target="_blank" style="color:rgba(255,255,255,.8);font-size:.7rem">⬇️ Ouvrir</a></div></div>`;
+          return `<div class="message-row ${isMe?"me":"other"}">
+            <div class="message-sender">${name}</div>
+            <div class="message-bubble">${bubble}</div>
+            <div class="message-time">${time}</div>
+          </div>`;
+        }
+
+        return `<div class="message-row ${isMe?"me":"other"}">
+          <div class="message-sender">${name}</div>
+          <div class="message-bubble">${escHtml(m.text)}</div>
+          <div class="message-time">${time}</div>
+        </div>`;
+      }).join("");
+      scrollChat();
+    }
+
+    function scrollChat(){
+      setTimeout(() => { const c=$("chatMessages"); c.scrollTop=c.scrollHeight; }, 60);
+    }
+
+    // Send Message
+    async function sendChatMsg(user){
+      const input = $("chatInput");
+      const text  = input.value.trim();
+      if(!text) return;
+      input.value = "";
+      $("chatSendBtn").disabled = true;
+      try {
+        const convRef = doc(db,"conversations",user.uid);
+        await setDoc(convRef, {
+          clientId:    user.uid,
+          clientName:  clientProfile?.nom  || user.displayName || user.email,
+          clientEmail: user.email,
+          clientTel:   clientProfile?.tel  || "",
+          lastMessage: text,
+          lastAt:      serverTimestamp(),
+          hasUnread:   true
+        }, { merge:true });
+        await addDoc(collection(db,"conversations",user.uid,"messages"), {
+          text,
+          sender:       "client",
+          readByClient: true,
+          createdAt:    serverTimestamp()
+        });
+      } catch(e){ console.error("sendMsg:", e); }
+      finally { $("chatSendBtn").disabled = false; input.focus(); }
+    }
+
+    $("chatSendBtn").addEventListener("click", () => { const u=auth.currentUser; if(u) sendChatMsg(u); });
+    $("chatInput").addEventListener("keydown", e => { if(e.key==="Enter"){ const u=auth.currentUser; if(u) sendChatMsg(u); }});
+
+    // Login
+    $("btnLogin").addEventListener("click", doLogin);
+    $("li-pass").addEventListener("keydown", e => { if(e.key==="Enter") doLogin(); });
+
+    async function doLogin(){
+      const email=$("li-email").value.trim(), pass=$("li-pass").value;
+      $("liErr").textContent="";
+      if(!email||!pass){ $("liErr").textContent="⚠️ Remplissez tous les champs."; return; }
+      $("btnLogin").disabled=true; $("btnLogin").textContent="⏳ Connexion...";
+      try { await signInWithEmailAndPassword(auth,email,pass); }
+      catch(e){
+        const m={"auth/user-not-found":"❌ Aucun compte.","auth/wrong-password":"❌ Mot de passe incorrect.","auth/invalid-credential":"❌ Email ou mot de passe incorrect."};
+        $("liErr").textContent=m[e.code]||"❌ "+e.message;
+        $("btnLogin").disabled=false; $("btnLogin").textContent="Se connecter";
+      }
+    }
+
+    // New Order
+    $("btnSubmitOrder").addEventListener("click", async () => {
+      const service=$("m-service").value, desc=$("m-desc").value.trim();
+      $("mOk").style.display="none"; $("mErr").style.display="none";
+      if(!service||!desc){ alert("⚠️ Choisissez un service et décrivez votre besoin."); return; }
+      const btn=$("btnSubmitOrder"), user=auth.currentUser;
+      btn.disabled=true; btn.textContent="⏳ Envoi...";
+      try {
+        const p = clientProfile||{};
+        await addDoc(collection(db,"commandes"),{
+          nom:         p.nom   || user.displayName || user.email,
+          tel:         p.tel   || "",
+          email:       p.email || user.email,
+          service, description:desc, statut:"nouveau",
+          clientId:    user.uid, createdAt:serverTimestamp()
+        });
+        $("mOk").style.display="block";
+        $("m-service").selectedIndex=0; $("m-desc").value="";
+        setTimeout(()=>{ $("orderModal").classList.remove("open"); $("mOk").style.display="none"; },1500);
+      } catch(e){ $("mErr").style.display="block"; console.error(e); }
+      finally { btn.disabled=false; btn.textContent="Envoyer la commande"; }
+    });
+
+    // File Upload System
+    let pendingFiles = [];
+
+    function initFiles(user){
+      const zone = $("uploadZone");
+      zone.addEventListener("dragover",  e => { e.preventDefault(); zone.classList.add("drag"); });
+      zone.addEventListener("dragleave", () => zone.classList.remove("drag"));
+      zone.addEventListener("drop", e => {
+        e.preventDefault();
+        zone.classList.remove("drag");
+        handleFileSelect(Array.from(e.dataTransfer.files), user);
+      });
+
+      $("fileInput").addEventListener("change", e => {
+        handleFileSelect(Array.from(e.target.files), user);
+        e.target.value = "";
+      });
+
+      $("btnSendFiles").addEventListener("click", () => uploadAllFiles(user));
+
+      $("sentList").innerHTML = '<div class="files-empty"><i class="fa-regular fa-spinner fa-spin"></i> Chargement...</div>';
+
+      onSnapshot(
+        query(collection(db, "fichiers"), where("clientId","==",user.uid)),
+        snap => {
+          const files = snap.docs.map(d=>({id:d.id,...d.data()}));
+          files.sort((a,b) => {
+            const ta = a.createdAt?.toDate ? a.createdAt.toDate().getTime() : 0;
+            const tb = b.createdAt?.toDate ? b.createdAt.toDate().getTime() : 0;
+            return tb - ta;
+          });
+          renderSentFiles(files);
+        }
+      );
+    }
+
+    const ALLOWED_TYPES = ["image/png","image/jpeg","image/gif","image/webp",
+      "application/pdf","application/msword",
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "application/vnd.ms-excel",
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/vnd.ms-powerpoint",
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+      "application/zip","video/mp4","video/quicktime"];
+    const MAX_SIZE = 5 * 1024 * 1024;
+
+    function handleFileSelect(files, user){
+      $("uploadOk").style.display = "none";
+      $("uploadErr").style.display = "none";
+
+      files.forEach(file => {
+        let err = null;
+        if(!ALLOWED_TYPES.includes(file.type)) err = "Type non autorisé";
+        else if(file.size > MAX_SIZE)          err = "Fichier > 5MB";
+        else if(pendingFiles.find(f=>f.name===file.name && f.size===file.size)) err = "Déjà ajouté";
+
+        pendingFiles.push({ file, err, id: Date.now() + Math.random() });
+      });
+
+      renderQueue();
+      $("btnSendFiles").style.display = pendingFiles.length > 0 ? "block" : "none";
+    }
+
+    function fileIcon(type){
+      if(!type) return "📁";
+      if(type.includes("pdf"))   return "📄";
+      if(type.includes("image")) return "🖼️";
+      if(type.includes("word") || type.includes("document")) return "📝";
+      if(type.includes("sheet") || type.includes("excel"))   return "📊";
+      if(type.includes("presentation") || type.includes("powerpoint")) return "📊";
+      if(type.includes("zip"))   return "🗜️";
+      if(type.includes("video")) return "🎬";
+      return "📁";
+    }
+
+    function formatSize(bytes){
+      if(bytes < 1024) return bytes + " B";
+      if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+      return (bytes/(1024*1024)).toFixed(1) + " MB";
+    }
+
+    function renderQueue(){
+      const queue = $("fileQueue");
+      if(!pendingFiles.length){ queue.innerHTML = ""; return; }
+      queue.innerHTML = pendingFiles.map((f,i) => `
+        <div class="queue-item" id="fqi-${f.id}">
+          <div class="queue-icon">${fileIcon(f.file.type)}</div>
+          <div class="queue-info">
+            <div class="queue-name">${escHtml(f.file.name)}</div>
+            <div class="queue-size">${formatSize(f.file.size)}</div>
+            ${f.err ? `<div class="queue-error">⚠️ ${f.err}</div>` : ""}
+            <div class="progress-bar-container" id="bar-${f.id}" style="display:none"><div class="progress-fill" id="barfill-${f.id}"></div></div>
+          </div>
+          <button class="queue-remove" onclick="removeFile('${f.id}')"><i class="fa-regular fa-xmark"></i></button>
+        </div>`).join("");
+    }
+
+    window.removeFile = function(id){
+      pendingFiles = pendingFiles.filter(f => String(f.id) !== String(id));
+      renderQueue();
+      $("btnSendFiles").style.display = pendingFiles.length > 0 ? "block" : "none";
+    };
+
+    const CLOUDINARY_CLOUD  = "dl5pdsbnl";
+    const CLOUDINARY_PRESET = "bixo.app";
+
+    async function uploadToCloudinary(file, onProgress){
+      return new Promise((resolve, reject) => {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("upload_preset", CLOUDINARY_PRESET);
+        fd.append("folder", "bixo-fichiers");
+
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/auto/upload`);
+
+        xhr.upload.addEventListener("progress", e => {
+          if(e.lengthComputable) onProgress(Math.round(e.loaded / e.total * 100));
+        });
+
+        xhr.onload = () => {
+          if(xhr.status === 200){
+            const res = JSON.parse(xhr.responseText);
+            const url = res.secure_url.replace("/raw/upload/", "/image/upload/");
+            resolve({ url, publicId: res.public_id });
+          } else {
+            reject(new Error("Cloudinary error"));
+          }
+        };
+        xhr.onerror = () => reject(new Error("Network error"));
+        xhr.send(fd);
+      });
+    }
+
+    async function uploadAllFiles(user){
+      const validFiles = pendingFiles.filter(f => !f.err);
+      if(!validFiles.length){
+        $("uploadErr").textContent = "⚠️ Aucun fichier valide.";
+        $("uploadErr").style.display = "block";
+        return;
+      }
+
+      const btn = $("btnSendFiles");
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-regular fa-spinner fa-spin"></i> Envoi en cours...';
+      $("uploadOk").style.display = $("uploadErr").style.display = "none";
+
+      const profile = clientProfile || {};
+      let allOk = true;
+
+      for(const pf of validFiles){
+        const barWrap = $(`bar-${pf.id}`);
+        const barFill = $(`barfill-${pf.id}`);
+        if(barWrap) barWrap.style.display = "block";
+
+        try {
+          const { url } = await uploadToCloudinary(pf.file, pct => {
+            if(barFill) barFill.style.width = pct + "%";
+          });
+
+          await addDoc(collection(db, "fichiers"), {
+            nom:         profile.nom   || user.displayName || user.email,
+            email:       profile.email || user.email,
+            tel:         profile.tel   || "",
+            clientId:    user.uid,
+            fileName:    pf.file.name,
+            fileType:    pf.file.type,
+            fileSize:    pf.file.size,
+            downloadURL: url,
+            seenByAdmin: false,
+            createdAt:   serverTimestamp()
+          });
+
+        } catch(e){
+          console.error("Upload error:", e);
+          allOk = false;
+        }
+      }
+
+      if(allOk){
+        $("uploadOk").style.display = "block";
+        pendingFiles = [];
+        renderQueue();
+        $("btnSendFiles").style.display = "none";
+      } else {
+        $("uploadErr").textContent = "❌ Erreur upload. Vérifiez votre connexion.";
+        $("uploadErr").style.display = "block";
+      }
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-regular fa-cloud-arrow-up"></i> Envoyer à l\'admin';
+    }
+
+    function renderSentFiles(files){
+      const list = $("sentList");
+      if(!files.length){
+        list.innerHTML = '<div class="files-empty"><i class="fa-regular fa-folder-open"></i> Aucun fichier envoyé.</div>';
+        return;
+      }
+      list.innerHTML = files.map(f => {
+        const dt   = f.createdAt?.toDate ? f.createdAt.toDate().toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric"}) : "—";
+        const seen = f.seenByAdmin;
+        return `<div class="sent-item">
+          <div class="sent-icon">${fileIcon(f.fileType||"")}</div>
+          <div class="sent-info">
+            <div class="sent-name">${escHtml(f.fileName)}</div>
+            <div class="sent-meta">${formatSize(f.fileSize||0)} · ${dt}</div>
+          </div>
+          <div class="sent-status ${seen?"seen":"sent"}">${seen?"✅ Vu":"📤 Envoyé"}</div>
+          <a class="sent-download" href="${f.downloadURL}" target="_blank"><i class="fa-regular fa-download"></i> Ouvrir</a>
+        </div>`;
+      }).join("");
+    }
+
+    function escHtml(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+</script>
+
+<!-- Service Worker -->
+<script>
+    if("serviceWorker" in navigator){
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(r => console.log("SW registered:", r.scope))
+          .catch(e => console.log("SW error:", e));
+      });
+    }
+</script>
+
+<!-- PWA Install -->
+<script>
+    (function(){
+      const dismissed = localStorage.getItem("bixo-install-dismissed");
+      if(dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
+    
+      const isIOS     = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isSafari  = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    
+      if(isStandalone) return;
+    
+      let deferredPrompt = null;
+    
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredPrompt = e;
+        setTimeout(() => {
+          document.getElementById("installBanner").classList.add("show");
+        }, 3000);
+      });
+    
+      document.getElementById("installNow").addEventListener("click", async () => {
+        if(!deferredPrompt) return;
+        document.getElementById("installBanner").classList.remove("show");
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if(outcome === "accepted") console.log("PWA installed");
+        deferredPrompt = null;
+      });
+    
+      document.getElementById("installLater").addEventListener("click", () => {
+        document.getElementById("installBanner").classList.remove("show");
+        localStorage.setItem("bixo-install-dismissed", Date.now());
+      });
+    
+      window.addEventListener("appinstalled", () => {
+        document.getElementById("installBanner").classList.remove("show");
+        deferredPrompt = null;
+      });
+    
+      if(isIOS && isSafari){
+        setTimeout(() => {
+          document.getElementById("iosBanner").classList.add("show");
+        }, 3000);
+      }
+    
+      document.getElementById("iosClose").addEventListener("click", () => {
+        document.getElementById("iosBanner").classList.remove("show");
+        localStorage.setItem("bixo-install-dismissed", Date.now());
+      });
+    })();
+</script>
+
+<!-- Install Banners -->
+
+
+
+</body>
+</html>

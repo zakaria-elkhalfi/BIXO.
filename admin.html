@@ -1,0 +1,2846 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Bixo Admin">
+    <meta name="theme-color" content="#1E1A36">
+    <link rel="manifest" href="manifest-admin.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <link rel="icon" type="image/png" href="logo/logo.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin — Bixo Digital</title>
+    <link rel="icon" type="image/png" href="logo/logo.png">
+    <!-- Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --primary-dark: #4f46e5;
+            --secondary: #0ea5e9;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f0f1a;
+            --dark-card: #1a1a2e;
+            --dark-sidebar: #12121f;
+            --text-primary: #ffffff;
+            --text-secondary: #a0a0c0;
+            --text-muted: #6b6b8b;
+            --border-dark: #2a2a3a;
+            --gradient-1: linear-gradient(135deg, #6366f1, #0ea5e9);
+            --gradient-2: linear-gradient(135deg, #f59e0b, #ef4444);
+            --gradient-3: linear-gradient(135deg, #10b981, #0ea5e9);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+            --shadow-md: 0 8px 24px rgba(99, 102, 241, 0.15);
+            --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.4);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            
+            /* Sidebar dimensions */
+            --sidebar-width: 260px;
+            --sidebar-collapsed-width: 80px;
+            --header-height: 70px;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        /* LOGIN SCREEN (unchanged) */
+        #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--dark);
+            background-image: radial-gradient(circle at 30% 30%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                              radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.15) 0%, transparent 50%);
+        }
+
+        .login-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 48px 40px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .login-sub {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 32px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1.5px solid var(--border-dark);
+            border-radius: var(--radius-md);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .input-group input:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .input-group input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 8px;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+        }
+
+        .login-error {
+            color: var(--danger);
+            font-size: 0.8rem;
+            margin-top: 12px;
+            min-height: 20px;
+        }
+
+        /* DASHBOARD LAYOUT */
+        #dashboard {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--dark-sidebar);
+            border-right: 1px solid var(--border-dark);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 200;
+            transition: all 0.3s ease;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidebar-header {
+            padding: 24px 20px;
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .sidebar-logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .sidebar-logo span {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-left: 4px;
+            background: none;
+            -webkit-text-fill-color: var(--text-muted);
+        }
+
+        .sidebar-user {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .user-info {
+            flex: 1;
+        }
+
+        .user-name {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .user-role {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            flex: 1;
+            padding: 24px 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 500;
+            position: relative;
+        }
+
+        .nav-item i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        .nav-item:hover {
+            background: rgba(99, 102, 241, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            background: var(--gradient-1);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-item .badge {
+            position: absolute;
+            right: 16px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.6rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .sidebar-footer {
+            padding: 20px 12px;
+            border-top: 1px solid var(--border-dark);
+        }
+
+        .logout-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-secondary);
+            transition: all 0.2s;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .logout-nav-item:hover {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .logout-nav-item i {
+            font-size: 1.2rem;
+            width: 24px;
+            text-align: center;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            min-height: 100vh;
+            background: var(--dark);
+            transition: margin-left 0.3s ease;
+        }
+
+        /* Header */
+        .main-header {
+            height: var(--header-height);
+            background: var(--dark-card);
+            border-bottom: 1px solid var(--border-dark);
+            padding: 0 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+
+        .page-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .page-title i {
+            color: var(--primary-light);
+            margin-right: 8px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+        }
+
+        .notif-btn {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+
+        .notif-btn:hover {
+            background: var(--dark-sidebar);
+            color: white;
+        }
+
+        .notif-count {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 0.6rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            border: 2px solid var(--dark-card);
+        }
+
+        .site-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 60px;
+            border: 1px solid var(--border-dark);
+            transition: all 0.2s;
+        }
+
+        .site-link:hover {
+            border-color: var(--primary);
+            color: white;
+        }
+
+        /* Notifications Panel */
+        .notif-panel {
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 360px;
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            z-index: 1000;
+            display: none;
+        }
+
+        .notif-panel.open {
+            display: block;
+        }
+
+        .notif-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .notif-header h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .notif-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .sound-toggle {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 60px;
+            border: 1px solid var(--border-dark);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .sound-toggle.on {
+            border-color: var(--primary);
+            color: var(--primary-light);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .notif-clear {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            cursor: pointer;
+            padding: 6px 10px;
+            border-radius: 60px;
+            transition: all 0.2s;
+        }
+
+        .notif-clear:hover {
+            background: var(--dark-sidebar);
+            color: white;
+        }
+
+        .notif-list {
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .notif-item {
+            padding: 14px 18px;
+            border-bottom: 1px solid var(--border-dark);
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .notif-item:hover {
+            background: var(--dark-sidebar);
+        }
+
+        .notif-item.unread {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .notif-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+        }
+
+        .ni-order {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+        }
+
+        .ni-chat {
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--secondary);
+        }
+
+        .ni-client {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .notif-content {
+            flex: 1;
+        }
+
+        .notif-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .notif-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .notif-time {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 28px 24px;
+            max-width: 1400px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-bottom: 28px;
+        }
+
+        .stat-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .stat-header i {
+            font-size: 1.4rem;
+            color: var(--primary-light);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .stat-number.blue { color: var(--primary-light); }
+        .stat-number.orange { color: var(--warning); }
+        .stat-number.purple { color: #a78bfa; }
+        .stat-number.green { color: var(--success); }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .filter-btn {
+            padding: 8px 18px;
+            border-radius: 60px;
+            border: 1.5px solid var(--border-dark);
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-btn i {
+            font-size: 0.75rem;
+        }
+
+        .filter-btn.on,
+        .filter-btn:hover {
+            background: var(--gradient-1);
+            color: white;
+            border-color: transparent;
+        }
+
+        .search-box {
+            margin-left: auto;
+            padding: 10px 18px;
+            border: 1.5px solid var(--border-dark);
+            border-radius: 60px;
+            background: var(--dark-card);
+            color: white;
+            font-size: 0.85rem;
+            outline: none;
+            width: 240px;
+        }
+
+        .search-box:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Table */
+        .table-container {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead th {
+            background: var(--dark-sidebar);
+            padding: 16px 18px;
+            text-align: left;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border-dark);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: var(--dark-sidebar);
+        }
+
+        td {
+            padding: 16px 18px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .client-name {
+            font-weight: 600;
+            color: white;
+        }
+
+        .client-tel {
+            color: var(--primary-light);
+            font-weight: 500;
+        }
+
+        .service-col {
+            max-width: 160px;
+        }
+
+        .desc-col {
+            max-width: 200px;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .date-col {
+            color: var(--text-muted);
+            white-space: nowrap;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .status-nouveau {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+        }
+
+        .status-encours {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        .status-livre {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+
+        .status-annule {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 12px;
+            color: var(--text-muted);
+        }
+
+        /* CHAT SECTION */
+        #tabChat {
+            display: none;
+        }
+
+        .chat-container {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 20px;
+            height: calc(100vh - 200px);
+        }
+
+        /* Conversations List */
+        .conversations-list {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .conv-header {
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--border-dark);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .conv-header h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .conv-count {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            font-weight: 400;
+            background: var(--dark-sidebar);
+            padding: 3px 8px;
+            border-radius: 60px;
+        }
+
+        .conv-items {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conv-item {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border-dark);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s;
+        }
+
+        .conv-item:hover {
+            background: var(--dark-sidebar);
+        }
+
+        .conv-item.active {
+            background: var(--dark-sidebar);
+            border-left: 3px solid var(--primary);
+        }
+
+        .conv-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .conv-avatar.unread {
+            background: var(--gradient-2);
+        }
+
+        .conv-details {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .conv-name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conv-preview {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .conv-meta {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 4px;
+        }
+
+        .conv-time {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+        }
+
+        .unread-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        /* Chat Window */
+        .chat-window {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chat-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-dark);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--dark-card);
+        }
+
+        .chat-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .chat-header-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .chat-header-info p {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .chat-placeholder {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 16px;
+            color: var(--text-muted);
+        }
+
+        .chat-placeholder i {
+            font-size: 3rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            background: var(--dark-sidebar);
+        }
+
+        .message-row {
+            display: flex;
+            flex-direction: column;
+            max-width: 75%;
+        }
+
+        .message-row.me {
+            align-self: flex-end;
+            align-items: flex-end;
+        }
+
+        .message-row.other {
+            align-self: flex-start;
+            align-items: flex-start;
+        }
+
+        .message-sender {
+            font-size: 0.65rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .message-bubble {
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .message-row.me .message-bubble {
+            background: var(--gradient-1);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message-row.other .message-bubble {
+            background: var(--dark-card);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-dark);
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.6rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid var(--border-dark);
+            display: flex;
+            gap: 10px;
+            background: var(--dark-card);
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px 18px;
+            border: 1.5px solid var(--border-dark);
+            border-radius: 60px;
+            background: var(--dark-sidebar);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-send {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gradient-1);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .chat-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .chat-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* File Upload Preview */
+        .admin-upload-preview {
+            padding: 12px 16px;
+            background: var(--dark-sidebar);
+            border-top: 1px solid var(--border-dark);
+            display: none;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .admin-upload-preview.show {
+            display: flex;
+        }
+
+        .upload-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.75rem;
+        }
+
+        .upload-item span {
+            max-width: 120px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: white;
+        }
+
+        .upload-remove {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+
+        .upload-send-btn {
+            padding: 6px 16px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .upload-send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .admin-upload-btn {
+            padding: 8px 12px;
+            background: var(--dark-sidebar);
+            border: 1.5px solid var(--border-dark);
+            border-radius: 60px;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .admin-upload-btn:hover {
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .admin-file-input {
+            display: none;
+        }
+
+        /* FILES TAB */
+        #tabFiles {
+            display: none;
+        }
+
+        .files-toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .files-count {
+            margin-left: auto;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .files-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .file-card {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: all 0.2s;
+        }
+
+        .file-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .file-card.unseen {
+            border-left: 4px solid var(--primary);
+        }
+
+        .file-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+            color: var(--primary-light);
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-weight: 600;
+            color: white;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .file-client {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .file-meta {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .file-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .file-new-badge {
+            background: rgba(99, 102, 241, 0.2);
+            color: var(--primary-light);
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 60px;
+        }
+
+        .file-seen-badge {
+            font-size: 0.75rem;
+            color: var(--success);
+        }
+
+        .file-download {
+            padding: 8px 18px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+
+        .file-download:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        /* MODAL */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal {
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 36px;
+            max-width: 520px;
+            width: 100%;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--dark-sidebar);
+            border: 1px solid var(--border-dark);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .modal-close:hover {
+            background: var(--danger);
+            color: white;
+            border-color: var(--danger);
+        }
+
+        .modal-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 24px;
+        }
+
+        .modal-info-row {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .modal-info-label {
+            font-weight: 600;
+            color: var(--text-muted);
+            min-width: 80px;
+        }
+
+        .modal-info-value {
+            color: var(--text-secondary);
+        }
+
+        .modal-desc {
+            background: var(--dark-sidebar);
+            border-radius: var(--radius-md);
+            padding: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 16px 0 24px;
+        }
+
+        .status-section label {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        .status-buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .status-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-dark);
+            background: var(--dark-card);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .status-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .status-btn.active[data-v="nouveau"] {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .status-btn.active[data-v="en-cours"] {
+            border-color: var(--warning);
+            background: rgba(245, 158, 11, 0.1);
+        }
+
+        .status-btn.active[data-v="livré"] {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .status-btn.active[data-v="annulé"] {
+            border-color: var(--danger);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .status-dot.nouveau { background: var(--primary); }
+        .status-dot.encours { background: var(--warning); }
+        .status-dot.livre { background: var(--success); }
+        .status-dot.annule { background: var(--danger); }
+
+        .status-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: white;
+        }
+
+        .status-hint {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .modal-save {
+            width: 100%;
+            padding: 14px;
+            background: var(--gradient-1);
+            color: white;
+            border: none;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .modal-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.3);
+        }
+
+        .modal-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .save-ok {
+            display: none;
+            text-align: center;
+            color: var(--success);
+            font-size: 0.85rem;
+            padding: 12px;
+        }
+
+        .save-err {
+            display: none;
+            text-align: center;
+            color: var(--danger);
+            font-size: 0.8rem;
+            padding: 10px;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 80px;
+            right: 24px;
+            background: var(--dark-card);
+            border: 1px solid var(--border-dark);
+            border-radius: var(--radius-lg);
+            padding: 16px 20px;
+            box-shadow: var(--shadow-lg);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            transform: translateX(120%);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast-icon {
+            font-size: 1.4rem;
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: white;
+            margin-bottom: 2px;
+        }
+
+        .toast-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .toast-progress {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 0 0 0 var(--radius-lg);
+            animation: progress 4s linear forwards;
+        }
+
+        @keyframes progress {
+            from { width: 100%; }
+            to { width: 0%; }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-sidebar);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .chat-container {
+                grid-template-columns: 1fr;
+                grid-template-rows: 300px 1fr;
+            }
+
+            .toolbar {
+                flex-wrap: wrap;
+            }
+
+            .search-box {
+                margin-left: 0;
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+            }
+
+            .sidebar.open {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen">
+    <div class="login-card">
+        <div class="login-logo">Bixo.Digital</div>
+        <p class="login-sub">Espace Administrateur</p>
+        <div class="input-group">
+            <label>Identifiant</label>
+            <input id="inp-user" type="text" placeholder="admin">
+        </div>
+        <div class="input-group">
+            <label>Mot de passe</label>
+            <input id="inp-pass" type="password" placeholder="••••••••">
+        </div>
+        <button class="login-btn" id="btnLogin">
+            <i class="fa-regular fa-arrow-right-to-bracket" style="margin-right: 8px;"></i>
+            Accéder
+        </button>
+        <div class="login-error" id="loginErr"></div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+    <div class="app-layout">
+        <!-- SIDEBAR -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    Bixo.Digital <span>Admin</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebarAvatar">AD</div>
+                <div class="user-info">
+                    <div class="user-name" id="sidebarName">Admin</div>
+                    <div class="user-role">Administrateur</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="orders">
+                    <i class="fa-regular fa-clipboard-list"></i>
+                    <span>Commandes</span>
+                    <span class="badge" id="sidebarOrdersBadge"></span>
+                </button>
+                <button class="nav-item" data-tab="chat">
+                    <i class="fa-regular fa-message"></i>
+                    <span>Messages</span>
+                    <span class="badge" id="sidebarChatBadge"></span>
+                </button>
+                <button class="nav-item" data-tab="files">
+                    <i class="fa-regular fa-file"></i>
+                    <span>Fichiers</span>
+                    <span class="badge" id="sidebarFilesBadge"></span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="logout-nav-item" id="btnLogout">
+                    <i class="fa-regular fa-arrow-right-from-bracket"></i>
+                    <span>Déconnexion</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="main-header">
+                <div class="header-left">
+                    <button class="menu-toggle" id="menuToggle">
+                        <i class="fa-regular fa-bars"></i>
+                    </button>
+                    <span class="page-title" id="pageTitle">
+                        <i class="fa-regular fa-clipboard-list"></i>
+                        Commandes
+                    </span>
+                </div>
+                <div class="header-right">
+                    <!-- Notifications -->
+                    <button class="notif-btn" id="notifBell">
+                        <i class="fa-regular fa-bell"></i>
+                        <span class="notif-count" id="notifCount"></span>
+                    </button>
+                    <!-- Notifications Panel -->
+                    <div class="notif-panel" id="notifPanel">
+                        <div class="notif-header">
+                            <h4><i class="fa-regular fa-bell" style="margin-right: 8px;"></i> Notifications</h4>
+                            <div class="notif-actions">
+                                <button class="sound-toggle on" id="soundToggle">
+                                    <i class="fa-regular fa-volume-high st-icon"></i>
+                                    <span class="st-lbl">Son</span>
+                                </button>
+                                <button class="notif-clear" id="notifClear">Effacer</button>
+                            </div>
+                        </div>
+                        <div class="notif-list" id="notifList">
+                            <div class="empty-state" style="padding: 40px 20px;">
+                                <i class="fa-regular fa-bell-slash"></i>
+                                <p>Aucune notification</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="index.html" target="_blank" class="site-link">
+                        <i class="fa-regular fa-arrow-left"></i>
+                        <span>Site</span>
+                    </a>
+                </div>
+            </header>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- ORDERS TAB -->
+                <div id="tabOrders">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Total commandes</span>
+                                <i class="fa-regular fa-chart-pie"></i>
+                            </div>
+                            <div class="stat-number blue" id="st-total">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Nouvelles</span>
+                                <i class="fa-regular fa-clock"></i>
+                            </div>
+                            <div class="stat-number orange" id="st-new">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">En cours</span>
+                                <i class="fa-regular fa-gear"></i>
+                            </div>
+                            <div class="stat-number purple" id="st-prog">0</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <span class="stat-label">Livrées</span>
+                                <i class="fa-regular fa-circle-check"></i>
+                            </div>
+                            <div class="stat-number green" id="st-done">0</div>
+                        </div>
+                    </div>
+
+                    <div class="toolbar">
+                        <button class="filter-btn on" data-filter="all">
+                            <i class="fa-regular fa-border-all"></i>
+                            Toutes
+                        </button>
+                        <button class="filter-btn" data-filter="nouveau">
+                            <i class="fa-regular fa-clock"></i>
+                            Nouvelles
+                        </button>
+                        <button class="filter-btn" data-filter="en-cours">
+                            <i class="fa-regular fa-spinner"></i>
+                            En cours
+                        </button>
+                        <button class="filter-btn" data-filter="livré">
+                            <i class="fa-regular fa-circle-check"></i>
+                            Livrées
+                        </button>
+                        <button class="filter-btn" data-filter="annulé">
+                            <i class="fa-regular fa-ban"></i>
+                            Annulées
+                        </button>
+                        <input class="search-box" id="searchInput" type="text" placeholder="Rechercher client, téléphone...">
+                    </div>
+
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Client</th>
+                                    <th>Téléphone</th>
+                                    <th>Service</th>
+                                    <th>Description</th>
+                                    <th>Date</th>
+                                    <th>Statut</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody">
+                                <tr>
+                                    <td colspan="6">
+                                        <div class="empty-state">
+                                            <i class="fa-regular fa-spinner fa-spin"></i>
+                                            <p>Chargement...</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CHAT TAB -->
+                <div id="tabChat">
+                    <div class="chat-container">
+                        <!-- Conversations List -->
+                        <div class="conversations-list">
+                            <div class="conv-header">
+                                <h3>
+                                    <i class="fa-regular fa-comments"></i>
+                                    Conversations
+                                </h3>
+                                <span class="conv-count" id="convCount">0 client(s)</span>
+                            </div>
+                            <div class="conv-items" id="convItems">
+                                <div class="empty-state" style="padding: 40px;">
+                                    <i class="fa-regular fa-message"></i>
+                                    <p>Aucune conversation</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Chat Window -->
+                        <div class="chat-window" id="chatWindow">
+                            <div class="chat-placeholder" id="chatPlaceholder">
+                                <i class="fa-regular fa-comment-dots"></i>
+                                <p>Sélectionnez une conversation</p>
+                            </div>
+
+                            <div class="chat-header" id="chatWinHead" style="display: none;">
+                                <div class="chat-avatar" id="chatWinAv">?</div>
+                                <div class="chat-header-info">
+                                    <h4 id="chatWinName">—</h4>
+                                    <p id="chatWinSub">—</p>
+                                </div>
+                            </div>
+
+                            <div class="chat-messages" id="chatMessages" style="display: none;"></div>
+
+                            <!-- File Upload Preview -->
+                            <div class="admin-upload-preview" id="adminUploadPreview"></div>
+
+                            <!-- Chat Input -->
+                            <div class="chat-input-area" id="chatInputWrap" style="display: none;">
+                                <input type="file" id="adminFileInput" class="admin-file-input" multiple accept=".png,.jpg,.jpeg,.gif,.pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.zip,.mp4">
+                                <button class="admin-upload-btn" id="adminUploadBtn" title="Envoyer un fichier">
+                                    <i class="fa-regular fa-paperclip"></i>
+                                </button>
+                                <input class="chat-input" id="adminChatInput" type="text" placeholder="Écrivez votre message...">
+                                <button class="chat-send" id="adminChatSend">
+                                    <i class="fa-regular fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FILES TAB -->
+                <div id="tabFiles">
+                    <div class="files-toolbar">
+                        <button class="filter-btn on" data-ffilter="all">
+                            <i class="fa-regular fa-border-all"></i>
+                            Tous
+                        </button>
+                        <button class="filter-btn" data-ffilter="new">
+                            <i class="fa-regular fa-star"></i>
+                            Nouveaux
+                        </button>
+                        <span class="files-count" id="filesCount">0 fichier(s)</span>
+                    </div>
+
+                    <div class="files-grid" id="filesGrid">
+                        <div class="empty-state">
+                            <i class="fa-regular fa-spinner fa-spin"></i>
+                            <p>Chargement...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div class="modal-overlay" id="orderOverlay">
+    <div class="modal">
+        <button class="modal-close" id="closeOrderModal">
+            <i class="fa-regular fa-xmark"></i>
+        </button>
+        <div class="modal-title" id="modalTitle">Détails de la commande</div>
+        
+        <div class="modal-info-row">
+            <span class="modal-info-label">Client</span>
+            <span class="modal-info-value" id="m-nom">—</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">Téléphone</span>
+            <span class="modal-info-value" id="m-tel">—</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">Email</span>
+            <span class="modal-info-value" id="m-email">—</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">Service</span>
+            <span class="modal-info-value" id="m-service">—</span>
+        </div>
+        <div class="modal-info-row">
+            <span class="modal-info-label">Date</span>
+            <span class="modal-info-value" id="m-date">—</span>
+        </div>
+
+        <div class="modal-desc" id="m-desc">—</div>
+
+        <div class="status-section">
+            <label>Modifier le statut</label>
+            <div class="status-buttons">
+                <button class="status-btn" data-v="nouveau">
+                    <span class="status-dot nouveau"></span>
+                    <div>
+                        <div class="status-name">Nouvelle</div>
+                        <div class="status-hint">En attente</div>
+                    </div>
+                </button>
+                <button class="status-btn" data-v="en-cours">
+                    <span class="status-dot encours"></span>
+                    <div>
+                        <div class="status-name">En cours</div>
+                        <div class="status-hint">Traitement</div>
+                    </div>
+                </button>
+                <button class="status-btn" data-v="livré">
+                    <span class="status-dot livre"></span>
+                    <div>
+                        <div class="status-name">Livrée</div>
+                        <div class="status-hint">Terminée</div>
+                    </div>
+                </button>
+                <button class="status-btn" data-v="annulé">
+                    <span class="status-dot annule"></span>
+                    <div>
+                        <div class="status-name">Annulée</div>
+                        <div class="status-hint">Annulée</div>
+                    </div>
+                </button>
+            </div>
+            <button class="modal-save" id="btnSaveStatus">
+                <i class="fa-regular fa-floppy-disk" style="margin-right: 8px;"></i>
+                Enregistrer
+            </button>
+            <div class="save-ok" id="saveOk">✅ Statut mis à jour !</div>
+            <div class="save-err" id="saveErr"></div>
+        </div>
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+    <div class="toast-icon" id="toastIcon">🔔</div>
+    <div class="toast-content">
+        <div class="toast-title" id="toastTitle">Notification</div>
+        <div class="toast-sub" id="toastSub"></div>
+    </div>
+    <div class="toast-progress"></div>
+</div>
+
+<!-- FIREBASE SCRIPT -->
+<script type="module">
+    import { initializeApp }  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc,
+             setDoc, query, orderBy, getDocs, serverTimestamp, where }
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+    
+    const app = initializeApp({
+      apiKey:"AIzaSyCiytQn1Ol6kOZJR0flnz5T-k0ESvaEUmE",
+      authDomain:"bixo-2.firebaseapp.com",
+      projectId:"bixo-2",
+      storageBucket:"bixo-2.firebasestorage.app",
+      messagingSenderId:"836027271699",
+      appId:"1:836027271699:web:cfcc573e5a343880380de6"
+    });
+    const db = getFirestore(app);
+    const ADMIN_USER = "admin";
+    const ADMIN_PASS = "0000";
+    const $          = id => document.getElementById(id);
+    
+    let orders        = [];
+    let curFilter     = "all";
+    let curOrderId    = null;
+    let curStatut     = null;
+    let activeConvId  = null;
+    let unsubOrders   = null;
+    let unsubConvs    = null;
+    let unsubMessages = null;
+    let currentTab    = "orders";
+    
+    // LOGIN
+    $("btnLogin").addEventListener("click", doLogin);
+    $("inp-pass").addEventListener("keydown", e => { if(e.key==="Enter") doLogin(); });
+    
+    function doLogin(){
+      $("loginErr").textContent = "";
+      if($("inp-user").value.trim()===ADMIN_USER && $("inp-pass").value===ADMIN_PASS){
+        $("loginScreen").style.display = "none";
+        $("dashboard").style.display   = "block";
+        startOrdersListenerWithNotif();
+        startConvsListenerWithNotif();
+        startClientsListener();
+        startFilesListener();
+        
+        // Set sidebar avatar
+        $("sidebarAvatar").textContent = "AD";
+        $("sidebarName").textContent = "Admin";
+      } else {
+        $("loginErr").textContent = "❌ Identifiant ou mot de passe incorrect.";
+      }
+    }
+    
+    $("btnLogout").addEventListener("click", () => {
+      if(unsubOrders)   unsubOrders();
+      if(unsubConvs)    unsubConvs();
+      if(unsubMessages) unsubMessages();
+      $("dashboard").style.display   = "none";
+      $("loginScreen").style.display = "flex";
+      $("inp-user").value=$("inp-pass").value="";
+    });
+    
+    // Menu toggle for mobile
+    $("menuToggle").addEventListener("click", () => {
+      document.getElementById("sidebar").classList.toggle("open");
+    });
+    
+    // Close sidebar when clicking outside on mobile
+    document.addEventListener("click", (e) => {
+      const sidebar = document.getElementById("sidebar");
+      const menuToggle = document.getElementById("menuToggle");
+      if (window.innerWidth <= 768) {
+        if (!sidebar.contains(e.target) && !menuToggle.contains(e.target)) {
+          sidebar.classList.remove("open");
+        }
+      }
+    });
+    
+    // TABS - Sidebar navigation
+    document.querySelectorAll(".nav-item").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-item").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        
+        // Update page title
+        const titleMap = {
+          "orders": '<i class="fa-regular fa-clipboard-list"></i> Commandes',
+          "chat": '<i class="fa-regular fa-message"></i> Messages',
+          "files": '<i class="fa-regular fa-file"></i> Fichiers'
+        };
+        $("pageTitle").innerHTML = titleMap[currentTab];
+        
+        // Show/hide tabs
+        $("tabOrders").style.display = currentTab === "orders" ? "block" : "none";
+        $("tabChat").style.display   = currentTab === "chat"   ? "block" : "none";
+        $("tabFiles").style.display  = currentTab === "files"  ? "block" : "none";
+        
+        // Hide badges when viewing tab
+        if(currentTab === "chat") {
+          $("sidebarChatBadge").style.display = "none";
+          $("chatBadge").style.display = "none";
+        }
+        if(currentTab === "files") {
+          $("sidebarFilesBadge").style.display = "none";
+          $("filesBadge").style.display = "none";
+        }
+        
+        // Close sidebar on mobile after selection
+        if (window.innerWidth <= 768) {
+          document.getElementById("sidebar").classList.remove("open");
+        }
+      });
+    });
+    
+    // ORDERS REALTIME
+    function startOrdersListener(){
+      const q = query(collection(db,"commandes"), orderBy("createdAt","desc"));
+      unsubOrders = onSnapshot(q, snap => {
+        orders = snap.docs.map(d=>({id:d.id,...d.data()}));
+        refreshStats();
+        renderTable();
+      });
+    }
+    
+    function refreshStats(){
+      const nv = orders.filter(o=>o.statut==="nouveau").length;
+      $("st-total").textContent = orders.length;
+      $("st-new").textContent   = nv;
+      $("st-prog").textContent  = orders.filter(o=>o.statut==="en-cours").length;
+      $("st-done").textContent  = orders.filter(o=>o.statut==="livré").length;
+      
+      // Update sidebar badge for orders
+      if(nv > 0 && currentTab !== "orders") {
+        $("sidebarOrdersBadge").style.display = "flex";
+        $("sidebarOrdersBadge").textContent = nv > 9 ? "9+" : nv;
+      } else {
+        $("sidebarOrdersBadge").style.display = "none";
+      }
+    }
+    
+    const PILL = {
+      "nouveau":  '<span class="status-pill status-nouveau"><i class="fa-regular fa-clock"></i> Nouvelle</span>',
+      "en-cours": '<span class="status-pill status-encours"><i class="fa-regular fa-spinner"></i> En cours</span>',
+      "livré":    '<span class="status-pill status-livre"><i class="fa-regular fa-circle-check"></i> Livrée</span>',
+      "annulé":   '<span class="status-pill status-annule"><i class="fa-regular fa-ban"></i> Annulée</span>',
+    };
+    
+    function renderTable(){
+      const q = $("searchInput").value.toLowerCase();
+      let data = curFilter==="all" ? orders : orders.filter(o=>o.statut===curFilter);
+      if(q) data = data.filter(o=>(o.nom||"").toLowerCase().includes(q)||(o.tel||"").includes(q)||(o.service||"").toLowerCase().includes(q)||(o.description||"").toLowerCase().includes(q));
+      const tb = $("tbody");
+      if(!data.length){ tb.innerHTML=`<tr><td colspan="6"><div class="empty-state"><i class="fa-regular fa-inbox"></i><p>Aucune commande.</p></div></td></tr>`; return; }
+      tb.innerHTML = data.map(o => {
+        const dt = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString("fr-FR",{day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit"}) : "—";
+        return `<tr data-id="${o.id}">
+          <td class="client-name">${o.nom||"—"}</td>
+          <td class="client-tel">${o.tel||"—"}</td>
+          <td class="service-col">${o.service||"—"}</td>
+          <td class="desc-col">${(o.description||"—").substring(0,60)}</td>
+          <td class="date-col">${dt}</td>
+          <td>${PILL[o.statut]||PILL["nouveau"]}</td>
+        </tr>`;
+      }).join("");
+      tb.querySelectorAll("tr[data-id]").forEach(tr => tr.addEventListener("click", () => openOrderModal(tr.dataset.id)));
+    }
+    
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if(!btn.dataset.filter) return; // Skip if not a filter button
+        document.querySelectorAll(".filter-btn").forEach(b=>b.classList.remove("on"));
+        btn.classList.add("on");
+        curFilter = btn.dataset.filter;
+        renderTable();
+      });
+    });
+    
+    $("searchInput").addEventListener("input", renderTable);
+    
+    // ORDER MODAL
+    function openOrderModal(id){
+      const o = orders.find(x=>x.id===id);
+      if(!o) return;
+      curOrderId = id; curStatut = o.statut||"nouveau";
+      const dt = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleDateString("fr-FR",{day:"2-digit",month:"long",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "—";
+      $("modalTitle").textContent = "Commande — " + (o.nom||"");
+      $("m-nom").textContent      = o.nom    ||"—";
+      $("m-tel").textContent      = o.tel    ||"—";
+      $("m-email").textContent    = o.email  ||"Non fourni";
+      $("m-service").textContent  = o.service||"—";
+      $("m-date").textContent     = dt;
+      $("m-desc").textContent     = o.description||"—";
+      highlightStatus(curStatut);
+      $("saveOk").style.display=$("saveErr").style.display="none";
+      $("btnSaveStatus").disabled=false; 
+      $("btnSaveStatus").innerHTML='<i class="fa-regular fa-floppy-disk" style="margin-right: 8px;"></i> Enregistrer';
+      $("orderOverlay").classList.add("open");
+    }
+    
+    function highlightStatus(val){
+      document.querySelectorAll(".status-btn").forEach(b=>b.classList.toggle("active",b.dataset.v===val));
+      curStatut = val;
+    }
+    document.querySelectorAll(".status-btn").forEach(btn => btn.addEventListener("click", () => highlightStatus(btn.dataset.v)));
+    
+    $("closeOrderModal").addEventListener("click", ()=>$("orderOverlay").classList.remove("open"));
+    $("orderOverlay").addEventListener("click", e=>{ if(e.target===$("orderOverlay")) $("orderOverlay").classList.remove("open"); });
+    
+    $("btnSaveStatus").addEventListener("click", async () => {
+      if(!curOrderId) return;
+      const btn=$("btnSaveStatus");
+      btn.disabled=true; btn.innerHTML='<i class="fa-regular fa-spinner fa-spin" style="margin-right: 8px;"></i> Enregistrement...';
+      $("saveOk").style.display=$("saveErr").style.display="none";
+      try {
+        await updateDoc(doc(db,"commandes",curOrderId),{statut:curStatut});
+        $("saveOk").style.display="block";
+        setTimeout(()=>{ $("orderOverlay").classList.remove("open"); btn.disabled=false; btn.innerHTML='<i class="fa-regular fa-floppy-disk" style="margin-right: 8px;"></i> Enregistrer'; },1200);
+      } catch(err){
+        $("saveErr").style.display="block";
+        $("saveErr").textContent = err.code==="permission-denied"
+          ? "❌ Permission refusée"
+          : "❌ Erreur: "+err.message;
+        btn.disabled=false; btn.innerHTML='<i class="fa-regular fa-rotate-right" style="margin-right: 8px;"></i> Réessayer';
+      }
+    });
+    
+    // CONVERSATIONS LISTENER
+    function startConvsListener(){
+      unsubConvs = onSnapshot(
+        query(collection(db,"conversations"), orderBy("lastAt","desc")),
+        snap => {
+          const convs = snap.docs.map(d=>({id:d.id,...d.data()}));
+          renderConvList(convs);
+          const unread = convs.filter(c=>c.hasUnread).length;
+          if(unread>0 && currentTab!=="chat"){
+            $("sidebarChatBadge").style.display = "flex";
+            $("sidebarChatBadge").textContent = unread>9?"9+":unread;
+            $("chatBadge").style.display = "flex";
+            $("chatBadge").textContent = unread>9?"9+":unread;
+          } else {
+            $("sidebarChatBadge").style.display = "none";
+          }
+        }
+      );
+    }
+    
+    function renderConvList(convs){
+      $("convCount").textContent = convs.length + " client(s)";
+      const el = $("convItems");
+      if(!convs.length){ el.innerHTML='<div class="empty-state" style="padding: 40px;"><i class="fa-regular fa-message"></i><p>Aucune conversation</p></div>'; return; }
+      el.innerHTML = convs.map(c => {
+        const initials = (c.clientName||"?").split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,2);
+        const time     = c.lastAt?.toDate ? c.lastAt.toDate().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) : "";
+        const active   = c.id===activeConvId ? " active" : "";
+        const unread   = c.hasUnread;
+        return `<div class="conv-item${active}" data-conv="${c.id}" data-name="${c.clientName||"Client"}" data-email="${c.clientEmail||""}" data-tel="${c.clientTel||""}">
+          <div class="conv-avatar ${unread?"unread":""}">${initials}</div>
+          <div class="conv-details">
+            <div class="conv-name">${c.clientName||"Client"}</div>
+            <div class="conv-preview">${c.lastMessage||"—"}</div>
+          </div>
+          <div class="conv-meta">
+            <div class="conv-time">${time}</div>
+            ${unread?'<div class="unread-dot"></div>':""}
+          </div>
+        </div>`;
+      }).join("");
+    
+      el.querySelectorAll(".conv-item").forEach(item => {
+        item.addEventListener("click", () => {
+          activeConvId = item.dataset.conv;
+          const name   = item.dataset.name;
+          const email  = item.dataset.email;
+          const tel    = item.dataset.tel;
+          openChatWindow(activeConvId, name, email, tel);
+          el.querySelectorAll(".conv-item").forEach(i=>i.classList.remove("active"));
+          item.classList.add("active");
+          updateDoc(doc(db,"conversations",activeConvId),{hasUnread:false}).catch(()=>{});
+        });
+      });
+    }
+    
+    // CHAT WINDOW
+    function openChatWindow(convId, name, email, tel){
+      $("chatPlaceholder").style.display = "none";
+      $("chatWinHead").style.display     = "flex";
+      $("chatMessages").style.display    = "flex";
+      $("chatInputWrap").style.display   = "flex";
+      initAdminUpload();
+    
+      const initials = name.split(" ").map(w=>w[0]).join("").toUpperCase().slice(0,2);
+      $("chatWinAv").textContent   = initials;
+      $("chatWinName").textContent = name;
+      $("chatWinSub").textContent  = email + (tel?" · "+tel:"");
+    
+      if(unsubMessages) unsubMessages();
+      unsubMessages = onSnapshot(
+        query(collection(db,"conversations",convId,"messages"), orderBy("createdAt","asc")),
+        snap => {
+          const msgs = snap.docs.map(d=>({id:d.id,...d.data()}));
+          renderChatMessages(msgs);
+        }
+      );
+    }
+    
+    function renderChatMessages(msgs){
+      const container = $("chatMessages");
+      if(!msgs.length){ container.innerHTML='<div class="empty-state" style="padding: 40px;"><i class="fa-regular fa-comment"></i><p>Aucun message</p></div>'; return; }
+      container.innerHTML = msgs.map(m => {
+        const isMe = m.sender === "admin";
+        const time = m.createdAt?.toDate ? m.createdAt.toDate().toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"}) : "";
+        const name = isMe ? "Vous" : "Client";
+        return `<div class="message-row ${isMe?"me":"other"}">
+          <div class="message-sender">${name}</div>
+          <div class="message-bubble">${escHtml(m.text)}</div>
+          <div class="message-time">${time}</div>
+        </div>`;
+      }).join("");
+      setTimeout(()=>{ const c=$("chatMessages"); c.scrollTop=c.scrollHeight; },60);
+    }
+    
+    // SEND admin message
+    async function sendAdminMsg(){
+      const input = $("adminChatInput");
+      const text  = input.value.trim();
+      if(!text || !activeConvId) return;
+      input.value="";
+      $("adminChatSend").disabled=true;
+      try {
+        await addDoc(collection(db,"conversations",activeConvId,"messages"),{
+          text,
+          sender:       "admin",
+          readByClient: false,
+          createdAt:    serverTimestamp()
+        });
+        await updateDoc(doc(db,"conversations",activeConvId),{
+          lastMessage: text,
+          lastAt:      serverTimestamp(),
+          hasUnread:   false,
+          clientHasUnread: true
+        });
+      } catch(e){ console.error("adminSend:",e); }
+      finally { $("adminChatSend").disabled=false; input.focus(); }
+    }
+    
+    $("adminChatSend").addEventListener("click", sendAdminMsg);
+    $("adminChatInput").addEventListener("keydown", e => { if(e.key==="Enter") sendAdminMsg(); });
+    
+    // NOTIFICATION SYSTEM
+    let soundEnabled  = true;
+    let notifications = [];
+    let knownOrders   = null;
+    let knownConvs    = null;
+    let knownClients  = null;
+    let toastTimer    = null;
+    
+    function playSound(type){
+      if(!soundEnabled) return;
+      try {
+        const ctx  = new (window.AudioContext || window.webkitAudioContext)();
+        const osc  = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if(type === "order"){
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(880, ctx.currentTime);
+          osc.frequency.setValueAtTime(1100, ctx.currentTime + 0.12);
+          gain.gain.setValueAtTime(0.4, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.5);
+          osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.5);
+        } else if(type === "chat"){
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(1200, ctx.currentTime);
+          gain.gain.setValueAtTime(0.3, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+          osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.25);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(750, ctx.currentTime);
+          gain.gain.setValueAtTime(0.35, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+          osc.start(ctx.currentTime); osc.stop(ctx.currentTime + 0.3);
+        }
+      } catch(e){ console.log("Audio:", e); }
+    }
+    
+    function addNotif({ icon, iconClass, title, sub, type }){
+      notifications.unshift({ id:Date.now(), icon, iconClass, title, sub, type, time:new Date(), unread:true });
+      if(notifications.length > 50) notifications.pop();
+      renderNotifList();
+      updateBell();
+      showToast({ icon, title, sub });
+      playSound(type);
+    }
+    
+    function renderNotifList(){
+      const list = $("notifList");
+      if(!notifications.length){ list.innerHTML = '<div class="empty-state" style="padding: 40px;"><i class="fa-regular fa-bell-slash"></i><p>Aucune notification</p></div>'; return; }
+      list.innerHTML = notifications.map(n => {
+        const time = n.time.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"});
+        return `<div class="notif-item ${n.unread?"unread":""}">
+          <div class="notif-icon ${n.iconClass}">${n.icon}</div>
+          <div class="notif-content">
+            <div class="notif-title">${n.title}</div>
+            <div class="notif-sub">${n.sub}</div>
+          </div>
+          <div class="notif-time">${time}</div>
+        </div>`;
+      }).join("");
+    }
+    
+    function updateBell(){
+      const count = notifications.filter(n=>n.unread).length;
+      const el = $("notifCount");
+      el.style.display = count > 0 ? "flex" : "none";
+      if(count > 0) el.textContent = count > 9 ? "9+" : count;
+    }
+    
+    function showToast({ icon, title, sub }){
+      if(toastTimer) clearTimeout(toastTimer);
+      const t = $("toast");
+      $("toastIcon").textContent  = icon;
+      $("toastTitle").textContent = title;
+      $("toastSub").textContent   = sub || "";
+      t.classList.remove("show");
+      requestAnimationFrame(() => requestAnimationFrame(() => t.classList.add("show")));
+      toastTimer = setTimeout(() => t.classList.remove("show"), 4500);
+    }
+    
+    $("notifBell").addEventListener("click", e => {
+      e.stopPropagation();
+      $("notifPanel").classList.toggle("open");
+      if($("notifPanel").classList.contains("open")){
+        notifications.forEach(n => n.unread = false);
+        renderNotifList(); updateBell();
+      }
+    });
+    document.addEventListener("click", e => {
+      if(!$("notifBell").contains(e.target)) $("notifPanel").classList.remove("open");
+    });
+    $("notifClear").addEventListener("click", () => { notifications=[]; renderNotifList(); updateBell(); });
+    $("soundToggle").addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      $("soundToggle").classList.toggle("on", soundEnabled);
+      $("soundToggle").querySelector(".st-icon").className = soundEnabled ? "fa-regular fa-volume-high st-icon" : "fa-regular fa-volume-off st-icon";
+    });
+    
+    // ORDERS with notif
+    function startOrdersListenerWithNotif(){
+      const q = query(collection(db,"commandes"), orderBy("createdAt","desc"));
+      unsubOrders = onSnapshot(q, snap => {
+        const newOrders = snap.docs.map(d=>({id:d.id,...d.data()}));
+        if(knownOrders !== null){
+          newOrders.forEach(o => {
+            if(!knownOrders.has(o.id)){
+              addNotif({ icon:"📋", iconClass:"ni-order",
+                title:"Nouvelle commande",
+                sub:(o.nom||"Client") + " — " + (o.service||"").substring(0,40),
+                type:"order" });
+            }
+          });
+        }
+        knownOrders = new Set(newOrders.map(o=>o.id));
+        orders = newOrders;
+        refreshStats(); renderTable();
+      });
+    }
+    
+    // CONVERSATIONS with notif
+    function startConvsListenerWithNotif(){
+      unsubConvs = onSnapshot(
+        query(collection(db,"conversations"), orderBy("lastAt","desc")),
+        snap => {
+          const convs = snap.docs.map(d=>({id:d.id,...d.data()}));
+          if(knownConvs !== null){
+            convs.forEach(c => {
+              const prev = knownConvs.get(c.id);
+              if(!prev){
+                addNotif({ icon:"💬", iconClass:"ni-chat",
+                  title:"Nouvelle conversation",
+                  sub:(c.clientName||"Client") + " vous a écrit",
+                  type:"chat" });
+              } else if(c.hasUnread && c.lastAt?.toMillis && prev.lastAt?.toMillis
+                        && c.lastAt.toMillis() > prev.lastAt.toMillis()){
+                addNotif({ icon:"💬", iconClass:"ni-chat",
+                  title:"Message de " + (c.clientName||"Client"),
+                  sub:(c.lastMessage||"").substring(0,60),
+                  type:"chat" });
+              }
+            });
+          }
+          knownConvs = new Map(convs.map(c=>[c.id,{lastAt:c.lastAt, hasUnread:c.hasUnread}]));
+          renderConvList(convs);
+          const unread = convs.filter(c=>c.hasUnread).length;
+          if(unread>0 && currentTab!=="chat"){
+            $("sidebarChatBadge").style.display = "flex";
+            $("sidebarChatBadge").textContent = unread>9?"9+":unread;
+            $("chatBadge").style.display = "flex";
+            $("chatBadge").textContent = unread>9?"9+":unread;
+          } else {
+            $("sidebarChatBadge").style.display = "none";
+          }
+        }
+      );
+    }
+    
+    // CLIENTS with notif
+    function startClientsListener(){
+      onSnapshot(collection(db,"clients"), snap => {
+        const ids = new Set(snap.docs.map(d=>d.id));
+        if(knownClients !== null){
+          snap.docs.forEach(d => {
+            if(!knownClients.has(d.id)){
+              const p = d.data();
+              addNotif({ icon:"👤", iconClass:"ni-client",
+                title:"Nouveau client",
+                sub:(p.nom||"Nouveau client") + (p.tel ? " · " + p.tel : ""),
+                type:"client" });
+            }
+          });
+        }
+        knownClients = ids;
+      });
+    }
+    
+    // FILES ADMIN
+    let allFiles    = [];
+    let filesFilter = "all";
+    
+    function startFilesListener(){
+      onSnapshot(
+        query(collection(db,"fichiers"), orderBy("createdAt","desc")),
+        snap => {
+          const newFiles = snap.docs.map(d=>({id:d.id,...d.data()}));
+    
+          if(typeof knownOrders !== "undefined"){
+            newFiles.forEach(f => {
+              if(!f.seenByAdmin && !allFiles.find(x=>x.id===f.id)){
+                if(typeof addNotif === "function"){
+                  addNotif({
+                    icon:"📎", iconClass:"ni-order",
+                    title:"Nouveau fichier",
+                    sub:(f.nom||"Client") + " — " + (f.fileName||"").substring(0,35),
+                    type:"order"
+                  });
+                }
+              }
+            });
+          }
+    
+          allFiles = newFiles;
+          renderFilesGrid();
+    
+          const unseen = allFiles.filter(f=>!f.seenByAdmin).length;
+          const badge = $("filesBadge");
+          const sidebarBadge = $("sidebarFilesBadge");
+          
+          if(unseen > 0 && currentTab !== "files"){
+            badge.style.display = "flex";
+            badge.textContent = unseen > 9 ? "9+" : unseen;
+            sidebarBadge.style.display = "flex";
+            sidebarBadge.textContent = unseen > 9 ? "9+" : unseen;
+          } else if(currentTab === "files"){
+            badge.style.display = "none";
+            sidebarBadge.style.display = "none";
+          }
+        }
+      );
+    }
+    
+    function fileIcon(type){
+      if(!type) return "📁";
+      if(type.includes("pdf"))   return "📄";
+      if(type.includes("image")) return "🖼️";
+      if(type.includes("word") || type.includes("document")) return "📝";
+      if(type.includes("sheet") || type.includes("excel"))   return "📊";
+      if(type.includes("presentation") || type.includes("powerpoint")) return "📊";
+      if(type.includes("zip"))   return "🗜️";
+      if(type.includes("video")) return "🎬";
+      return "📁";
+    }
+    
+    function formatSize(bytes){
+      if(!bytes) return "—";
+      if(bytes < 1024*1024) return (bytes/1024).toFixed(1) + " KB";
+      return (bytes/(1024*1024)).toFixed(1) + " MB";
+    }
+    
+    function renderFilesGrid(){
+      const grid = $("filesGrid");
+      let data   = filesFilter === "new" ? allFiles.filter(f=>!f.seenByAdmin) : allFiles;
+      $("filesCount").textContent = data.length + " fichier(s)";
+    
+      if(!data.length){
+        grid.innerHTML = `<div class="empty-state"><i class="fa-regular fa-folder-open"></i><p>Aucun fichier reçu.</p></div>`;
+        return;
+      }
+    
+      grid.innerHTML = data.map(f => {
+        const dt   = f.createdAt?.toDate ? f.createdAt.toDate().toLocaleDateString("fr-FR",{day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}) : "—";
+        const isNew = !f.seenByAdmin;
+        return `<div class="file-card ${isNew?"unseen":""}">
+          <div class="file-icon">${fileIcon(f.fileType)}</div>
+          <div class="file-info">
+            <div class="file-name">${escHtml(f.fileName||"—")}</div>
+            <div class="file-client">${escHtml(f.nom||"—")} · ${f.tel||"—"}</div>
+            <div class="file-meta">${formatSize(f.fileSize)} · ${dt}</div>
+          </div>
+          <div class="file-actions">
+            ${isNew ? '<span class="file-new-badge"><i class="fa-regular fa-star"></i> Nouveau</span>' : '<span class="file-seen-badge"><i class="fa-regular fa-eye"></i> Vu</span>'}
+            <a class="file-download" href="${f.downloadURL}" target="_blank" onclick="markSeen('${f.id}')">
+              <i class="fa-regular fa-download"></i>
+              Ouvrir
+            </a>
+          </div>
+        </div>`;
+      }).join("");
+    }
+    
+    async function markSeen(id){
+      try { await updateDoc(doc(db,"fichiers",id),{seenByAdmin:true}); } catch(e){}
+    }
+    window.markSeen = markSeen;
+    
+    document.addEventListener("click", e => {
+      const btn = e.target.closest("[data-ffilter]");
+      if(!btn) return;
+      document.querySelectorAll("[data-ffilter]").forEach(b=>b.classList.remove("on"));
+      btn.classList.add("on");
+      filesFilter = btn.dataset.ffilter;
+      renderFilesGrid();
+    });
+    
+    // ADMIN FILE UPLOAD
+    const ADM_CLOUD  = "dl5pdsbnl";
+    const ADM_PRESET = "bixo.app";
+    let adminPendingFiles = [];
+    
+    async function uploadAdminFile(file){
+      return new Promise((resolve, reject) => {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("upload_preset", ADM_PRESET);
+        fd.append("folder", "bixo-admin-files");
+        const xhr = new XMLHttpRequest();
+        xhr.open("POST", `https://api.cloudinary.com/v1_1/${ADM_CLOUD}/auto/upload`);
+        xhr.onload = () => {
+          if(xhr.status === 200){
+            const res = JSON.parse(xhr.responseText);
+            const url = res.secure_url.replace("/raw/upload/", "/image/upload/");
+            resolve({ url, fileName: file.name, fileType: file.type, fileSize: file.size });
+          } else { reject(new Error("Upload failed")); }
+        };
+        xhr.onerror = () => reject(new Error("Network error"));
+        xhr.send(fd);
+      });
+    }
+    
+    function initAdminUpload(){
+      const btn      = $("adminUploadBtn");
+      const input    = $("adminFileInput");
+      const preview  = $("adminUploadPreview");
+    
+      btn.addEventListener("click", () => input.click());
+    
+      input.addEventListener("change", e => {
+        Array.from(e.target.files).forEach(f => {
+          if(adminPendingFiles.length < 5) adminPendingFiles.push(f);
+        });
+        input.value = "";
+        renderAdminPreview();
+      });
+    
+      function renderAdminPreview(){
+        if(!adminPendingFiles.length){ preview.classList.remove("show"); return; }
+        preview.classList.add("show");
+        preview.innerHTML = adminPendingFiles.map((f,i) => `
+          <div class="upload-item">
+            <span>${f.type.startsWith("image/") ? "🖼️" : "📄"}</span>
+            <span>${escHtml(f.name)}</span>
+            <button class="upload-remove" onclick="removeAdminFile(${i})"><i class="fa-regular fa-xmark"></i></button>
+          </div>`).join("") +
+          `<button class="upload-send-btn" id="aupSendBtn"><i class="fa-regular fa-cloud-arrow-up"></i> Envoyer</button>`;
+    
+        $("aupSendBtn").addEventListener("click", sendAdminFiles);
+      }
+    
+      window.removeAdminFile = i => {
+        adminPendingFiles.splice(i, 1);
+        renderAdminPreview();
+      };
+    
+      async function sendAdminFiles(){
+        if(!activeConvId || !adminPendingFiles.length) return;
+        const btn = $("aupSendBtn");
+        btn.disabled = true; btn.innerHTML = '<i class="fa-regular fa-spinner fa-spin"></i> Envoi...';
+    
+        for(const file of adminPendingFiles){
+          try {
+            const { url, fileName, fileType, fileSize } = await uploadAdminFile(file);
+    
+            await addDoc(collection(db,"fichiers"), {
+              nom:         "Admin Bixo",
+              email:       "admin@bixo.ma",
+              tel:         "",
+              clientId:    activeConvId,
+              fileName,
+              fileType,
+              fileSize,
+              downloadURL: url,
+              seenByAdmin: true,
+              sentByAdmin: true,
+              createdAt:   serverTimestamp()
+            });
+    
+            const icon = fileType.startsWith("image/") ? "🖼️" : "📄";
+            await addDoc(collection(db,"conversations",activeConvId,"messages"), {
+              text:         `${icon} Fichier partagé : ${fileName}\n${url}`,
+              sender:       "admin",
+              fileURL:      url,
+              fileName,
+              fileType,
+              readByClient: false,
+              createdAt:    serverTimestamp()
+            });
+    
+            await updateDoc(doc(db,"conversations",activeConvId),{
+              lastMessage: `${icon} Fichier : ${fileName}`,
+              lastAt:      serverTimestamp(),
+              clientHasUnread: true
+            });
+    
+          } catch(e){ console.error("Admin upload error:", e); }
+        }
+    
+        adminPendingFiles = [];
+        renderAdminPreview();
+        btn.disabled = false;
+      }
+    }
+    
+    function escHtml(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+</script>
+
+<!-- Service Worker -->
+<script>
+    if("serviceWorker" in navigator){
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js")
+          .then(r => console.log("SW registered:", r.scope))
+          .catch(e => console.log("SW error:", e));
+      });
+    }
+</script>
+
+<!-- PWA Install -->
+<script>
+    (function(){
+      const dismissed = localStorage.getItem("bixo-install-dismissed");
+      if(dismissed && Date.now() - parseInt(dismissed) < 7 * 24 * 60 * 60 * 1000) return;
+    
+      const isIOS     = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      const isSafari  = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
+      const isStandalone = window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone;
+    
+      if(isStandalone) return;
+    
+      let deferredPrompt = null;
+    
+      window.addEventListener("beforeinstallprompt", e => {
+        e.preventDefault();
+        deferredPrompt = e;
+        setTimeout(() => {
+          document.getElementById("installBanner").classList.add("show");
+        }, 3000);
+      });
+    
+      document.getElementById("installNow").addEventListener("click", async () => {
+        if(!deferredPrompt) return;
+        document.getElementById("installBanner").classList.remove("show");
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if(outcome === "accepted") console.log("PWA installed");
+        deferredPrompt = null;
+      });
+    
+      document.getElementById("installLater").addEventListener("click", () => {
+        document.getElementById("installBanner").classList.remove("show");
+        localStorage.setItem("bixo-install-dismissed", Date.now());
+      });
+    
+      window.addEventListener("appinstalled", () => {
+        document.getElementById("installBanner").classList.remove("show");
+        deferredPrompt = null;
+      });
+    
+      if(isIOS && isSafari){
+        setTimeout(() => {
+          document.getElementById("iosBanner").classList.add("show");
+        }, 3000);
+      }
+    
+      document.getElementById("iosClose").addEventListener("click", () => {
+        document.getElementById("iosBanner").classList.remove("show");
+        localStorage.setItem("bixo-install-dismissed", Date.now());
+      });
+    })();
+</script>
+
+<!-- Install Banners -->
+<div class="install-banner" id="installBanner" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: var(--dark-card); border-top: 2px solid var(--primary); padding: 16px 20px; display: flex; align-items: center; gap: 14px; transform: translateY(100%); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);">
+    <div class="install-banner-icon" style="width: 48px; height: 48px; border-radius: 12px; background: var(--gradient-1); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+        <img src="icon-192.png" alt="Bixo" style="width: 40px; height: 40px; border-radius: 8px;">
+    </div>
+    <div class="install-banner-text" style="flex: 1;">
+        <div class="install-banner-title" style="font-weight: 700; color: white;">Installer Bixo Digital</div>
+        <div class="install-banner-sub" style="font-size: 0.78rem; color: var(--text-muted);">Ajoutez l'app sur votre écran d'accueil</div>
+    </div>
+    <div class="install-banner-actions" style="display: flex; gap: 8px;">
+        <button class="install-btn-no" id="installLater" style="padding: 10px 14px; background: var(--dark-sidebar); color: var(--text-secondary); border: 1px solid var(--border-dark); border-radius: 60px; cursor: pointer;">Plus tard</button>
+        <button class="install-btn-yes" id="installNow" style="padding: 10px 18px; background: var(--gradient-1); color: white; border: none; border-radius: 60px; cursor: pointer;">📲 Installer</button>
+    </div>
+</div>
+
+<div class="ios-banner" id="iosBanner" style="position: fixed; bottom: 0; left: 0; right: 0; z-index: 9999; background: var(--dark-card); padding: 18px 20px 24px; display: none; flex-direction: column; gap: 10px; border-radius: 20px 20px 0 0; border-top: 2px solid var(--primary);">
+    <div class="ios-banner-head" style="display: flex; align-items: center; justify-content: space-between;">
+        <div class="ios-banner-title" style="font-weight: 700; color: white;">📲 Installer Bixo Digital</div>
+        <button class="ios-close" id="iosClose" style="background: var(--dark-sidebar); border: 1px solid var(--border-dark); border-radius: 50%; width: 28px; height: 28px; color: white; cursor: pointer;">✕</button>
+    </div>
+    <div class="ios-steps" style="display: flex; flex-direction: column; gap: 8px;">
+        <div class="ios-step" style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);"><span class="ios-step-icon">1️⃣</span>Appuyez sur Partager <span style="font-size:1rem">⬆️</span></div>
+        <div class="ios-step" style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);"><span class="ios-step-icon">2️⃣</span>Faites défiler et appuyez sur "Sur l'écran d'accueil"</div>
+        <div class="ios-step" style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary);"><span class="ios-step-icon">3️⃣</span>Appuyez sur "Ajouter"</div>
+    </div>
+</div>
+
+</body>
+</html>
